@@ -35,6 +35,7 @@
   </script>
 
   <style>
+    /* Editorial Range Slider Styling */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -61,6 +62,7 @@
       transform: scale(1.15);
       background-color: #A68A56;
     }
+    /* Custom thin scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -75,9 +77,12 @@
 </head>
 <body class="bg-paper text-obsidian font-sans antialiased selection:bg-obsidian selection:text-paper">
 
-  <!-- 1. MINIMALIST EDITORIAL HEADER -->
+  <!-- =====================================================================
+       1. MINIMALIST EDITORIAL HEADER
+       ===================================================================== -->
   <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-hairline">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 sm:h-24 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
       <a href="#" class="group block min-w-0">
         <span class="block font-serif text-lg sm:text-2xl font-semibold tracking-[0.06em] text-obsidian uppercase truncate">
           Malang Jual Rumah
@@ -87,6 +92,7 @@
         </span>
       </a>
 
+      <!-- Navigation & Primary WhatsApp CTA -->
       <div class="flex items-center gap-6 lg:gap-9 shrink-0">
         <nav id="publicNav" class="hidden md:flex items-center gap-8 text-xs font-medium tracking-[0.14em] uppercase text-obsidian/80">
           <a href="#koleksi" class="hover:text-champagne transition">Koleksi Pilihan</a>
@@ -94,6 +100,7 @@
           <a href="#konsultasi" class="hover:text-champagne transition">Konsultasi</a>
         </nav>
 
+        <!-- Admin Mode Indicator Pill (Hidden in Public View) -->
         <button
           type="button"
           id="backToCatalogBtn"
@@ -118,223 +125,313 @@
     </div>
   </header>
 
-  <!-- PUBLIC CATALOG WRAPPER -->
+  <!-- =====================================================================
+       PUBLIC CATALOG WRAPPER
+       ===================================================================== -->
   <div id="publicCatalogView">
 
-    <!-- 2. HERO -->
-    <section class="border-b border-hairline bg-white">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-6 space-y-6">
-            <div class="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne">
-              <span class="w-8 h-[1px] bg-champagne"></span>
-              <span>Private Portfolio · Malang &amp; Batu</span>
-            </div>
-
-            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-semibold text-obsidian leading-[1.12] tracking-[-0.01em]">
-              Hunian &amp; Aset Terkurasi di Malang Raya
-            </h1>
-
-            <p class="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-xl font-normal">
-              Dari lebih dari <strong class="font-semibold text-obsidian">3.000+ database listing</strong> di Kota Malang, Kabupaten Malang, dan Kota Batu, kami menyeleksi ketat hanya <strong class="font-semibold text-obsidian">15–30 unit Best Value</strong> dengan legalitas terverifikasi dan potensi nilai terbaik.
-            </p>
-
-            <div class="pt-2 grid grid-cols-3 gap-4 border-t border-hairline max-w-md">
-              <div>
-                <span class="block font-serif text-xl sm:text-2xl font-semibold text-obsidian">3.000+</span>
-                <span class="block text-[11px] tracking-[0.08em] uppercase text-neutral-500 mt-0.5">Database Aktif</span>
-              </div>
-              <div class="border-l border-hairline pl-4">
-                <span class="block font-serif text-xl sm:text-2xl font-semibold text-obsidian">Top 1%</span>
-                <span class="block text-[11px] tracking-[0.08em] uppercase text-neutral-500 mt-0.5">Kurasi Ketat</span>
-              </div>
-              <div class="border-l border-hairline pl-4">
-                <span class="block font-serif text-xl sm:text-2xl font-semibold text-obsidian">100%</span>
-                <span class="block text-[11px] tracking-[0.08em] uppercase text-neutral-500 mt-0.5">Cek Legalitas</span>
-              </div>
-            </div>
+  <!-- =====================================================================
+       2. ARCHITECTURAL EDITORIAL HERO & INTEGRATED SEARCH BAR
+       ===================================================================== -->
+  <section class="border-b border-hairline bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Editorial Copy (6 cols) -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne">
+            <span class="w-8 h-[1px] bg-champagne"></span>
+            <span id="heroEyebrowText">Private Portfolio · Malang &amp; Batu</span>
           </div>
 
-          <div class="lg:col-span-6">
-            <div class="relative aspect-[4/3] bg-neutral-100 overflow-hidden rounded-[2px] border border-hairline">
-              <img
-                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85"
-                alt="Arsitektur Hunian Modern Malang Raya"
-                class="w-full h-full object-cover"
-                onerror="this.src='https://placehold.co/1200x900/111111/FAF9F6?text=MALANG+JUAL+RUMAH'"
-              />
-              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-obsidian/80 via-obsidian/30 to-transparent p-5 sm:p-6 flex items-end justify-between text-paper">
-                <div>
-                  <span class="block text-[10px] tracking-[0.2em] uppercase text-champagne font-semibold">Featured Collection</span>
-                  <span class="block font-serif text-base sm:text-lg mt-0.5">Tidar · Soekarno-Hatta · Araya · Batu</span>
-                </div>
-                <a href="#koleksi" class="text-xs tracking-[0.14em] uppercase border-b border-paper/70 pb-0.5 hover:text-champagne hover:border-champagne transition">
-                  Lihat Katalog ↓
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          <h1 id="heroTitleText" class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-semibold text-obsidian leading-[1.12] tracking-[-0.01em]">
+            Hunian &amp; Aset Terkurasi di Malang Raya
+          </h1>
 
-    <!-- 3. FILTER BAR -->
-    <section id="koleksi" class="bg-paper border-b border-hairline">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-10">
-        <div class="bg-white border border-hairline rounded-[2px] p-5 sm:p-6">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5 items-end">
-            <div class="lg:col-span-3">
-              <label for="filterArea" class="block text-[11px] font-semibold tracking-[0.14em] uppercase text-neutral-500 mb-2">Area / Kawasan</label>
-              <select id="filterArea" class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian transition">
-                <option value="ALL">Semua Area</option>
-              </select>
-            </div>
-            <div class="lg:col-span-3">
-              <label for="filterType" class="block text-[11px] font-semibold tracking-[0.14em] uppercase text-neutral-500 mb-2">Tipe Properti</label>
-              <select id="filterType" class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian transition">
-                <option value="ALL">Semua Tipe</option>
-                <option value="Rumah">Rumah</option>
-                <option value="Tanah">Tanah</option>
-                <option value="Ruko">Ruko</option>
-                <option value="Villa">Villa</option>
-              </select>
-            </div>
-            <div class="lg:col-span-3">
-              <label for="filterPrice" class="block text-[11px] font-semibold tracking-[0.14em] uppercase text-neutral-500 mb-2">Rentang Harga</label>
-              <select id="filterPrice" class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian transition">
-                <option value="ALL">Semua Harga</option>
-                <option value="UNDER_600">&lt; 600 Juta</option>
-                <option value="600_1200">600 Juta – 1,2 M</option>
-                <option value="1200_2500">1,2 M – 2,5 M</option>
-                <option value="OVER_2500">&gt; 2,5 M</option>
-              </select>
-            </div>
-            <div class="lg:col-span-3">
-              <label for="filterInstallment" class="block text-[11px] font-semibold tracking-[0.14em] uppercase text-neutral-500 mb-2">Estimasi Cicilan KPR</label>
-              <select id="filterInstallment" class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian transition">
-                <option value="ALL">Semua Cicilan</option>
-                <option value="UNDER_5">&lt; 5 Jt / bln</option>
-                <option value="UNDER_10">&lt; 10 Jt / bln</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="mt-4 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3 text-xs text-neutral-500">
-            <div>
-              Menampilkan <strong id="resultCount" class="font-semibold text-obsidian">6</strong> properti terkurasi
-              <span class="hidden sm:inline mx-2 text-hairline">|</span>
-              <span class="hidden sm:inline">Asumsi KPR: DP 20%, Bunga 5,5% fix, Tenor 15 tahun</span>
-            </div>
-            <button type="button" id="resetFilterBtn" class="text-[11px] font-semibold tracking-[0.14em] uppercase text-obsidian hover:text-champagne transition underline underline-offset-4">
-              Reset Filter
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. PROPERTY GRID -->
-    <main class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10 gap-2">
-        <div>
-          <span class="block text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne">Curated Selection</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian mt-1">Koleksi Properti Pilihan</h2>
-        </div>
-        <p class="text-xs sm:text-sm text-neutral-500">Klik foto atau tombol detail untuk membuka simulasi KPR interaktif.</p>
-      </div>
-
-      <div id="propertyGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12"></div>
-
-      <div id="emptyState" class="hidden bg-white border border-hairline rounded-[2px] p-12 text-center">
-        <span class="block text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne">Pencarian Tidak Ditemukan</span>
-        <h3 class="font-serif text-2xl font-semibold text-obsidian mt-2">Belum Ada Unit di Kurasi Utama yang Sesuai</h3>
-        <p class="mt-2 text-sm text-neutral-600 max-w-lg mx-auto leading-relaxed">
-          Silakan atur ulang filter di atas, atau hubungi agen kami untuk menelusuri <strong class="text-obsidian">3.000+ database properti</strong> privat lainnya di seluruh Malang Raya.
-        </p>
-        <div class="mt-6 flex flex-wrap justify-center gap-4">
-          <button type="button" onclick="resetAllFilters()" class="px-6 py-3 border border-obsidian text-obsidian hover:bg-obsidian hover:text-white text-xs font-semibold tracking-[0.14em] uppercase rounded-[2px] transition">
-            Tampilkan Semua Koleksi
-          </button>
-          <a href="https://wa.me/6281945198651?text=Halo%20Malang%20Jual%20Rumah,%20saya%20sedang%20mencari%20properti%20dengan%20kriteria%20khusus%20di%20Malang%20Raya.%20Mohon%20bantuannya." target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-wa hover:bg-[#176635] text-white text-xs font-semibold tracking-[0.14em] uppercase rounded-[2px] transition">
-            Konsultasi Pencarian via WA
-          </a>
-        </div>
-      </div>
-    </main>
-
-    <!-- 5. STANDAR KURASI -->
-    <section id="kurasi" class="bg-white border-y border-hairline py-16 sm:py-24">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="max-w-2xl mb-12 sm:mb-16">
-          <span class="block text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne">Our Curation Philosophy</span>
-          <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-obsidian mt-2 leading-tight">Standar Kurasi Kami</h2>
-          <p class="mt-3 text-sm sm:text-base text-neutral-600 leading-relaxed">
-            Kami tidak menampilkan ribuan listing yang membingungkan. Setiap properti pada halaman ini melewati proses penyaringan ketat dari 3.000+ database aktif kami.
+          <p id="heroDescText" class="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-xl font-normal">
+            Dari lebih dari <strong class="font-semibold text-obsidian">3.000+ database listing</strong> di Kota Malang, Kabupaten Malang, dan Kota Batu, kami menyeleksi ketat hanya <strong class="font-semibold text-obsidian">15–30 unit Best Value</strong> dengan legalitas terverifikasi dan potensi nilai terbaik.
           </p>
-        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-          <div class="pt-6 border-t border-obsidian">
-            <span class="font-serif text-sm italic text-champagne">01. Legalitas Terverifikasi</span>
-            <h3 class="font-serif text-xl font-semibold text-obsidian mt-2">Kepastian Hukum &amp; Dokumen</h3>
-            <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
-              Setiap unit wajib memiliki status kepemilikan yang jelas (SHM / SHGB aktif), bebas sengketa, dan siap diproses baik secara tunai maupun pembiayaan KPR perbankan.
-            </p>
-          </div>
-          <div class="pt-6 border-t border-obsidian">
-            <span class="font-serif text-sm italic text-champagne">02. Lokasi &amp; Akses Strategis</span>
-            <h3 class="font-serif text-xl font-semibold text-obsidian mt-2">Fundamental Kawasan Kuat</h3>
-            <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
-              Memprioritaskan kawasan dengan pertumbuhan nilai tinggi di Malang Raya—dekat pusat pendidikan, akses gerbang tol, fasilitas kesehatan, serta lingkungan hunian yang tertata.
-            </p>
-          </div>
-          <div class="pt-6 border-t border-obsidian">
-            <span class="font-serif text-sm italic text-champagne">03. Valuasi Harga Rasional</span>
-            <h3 class="font-serif text-xl font-semibold text-obsidian mt-2">Indikator Best Value</h3>
-            <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
-              Kami membandingkan harga penawaran dengan nilai pasar aktual di sekitar lokasi. Hanya properti dengan harga wajar atau di bawah rata-rata pasar yang masuk kategori Best Value.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. PRIVATE CONCIERGE -->
-    <section id="konsultasi" class="bg-paper py-16 sm:py-24">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="bg-obsidian text-paper rounded-[2px] p-8 sm:p-12 lg:p-16">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div class="lg:col-span-8 space-y-4">
-              <span class="inline-block text-[11px] font-semibold tracking-[0.22em] uppercase text-champagne">
-                Private Concierge · 3.000+ Database Malang Raya
-              </span>
-              <h2 class="font-serif text-2xl sm:text-4xl font-semibold leading-tight text-white">
-                Belum menemukan kriteria yang sesuai?
-              </h2>
-              <p class="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
-                Katalog utama hanya menampilkan sebagian kecil dari inventaris kami. Sampaikan preferensi lokasi, luas tanah, atau anggaran Anda—agen kami akan menelusuri <strong class="text-white font-semibold">3.000+ database properti</strong> di Malang &amp; Batu dan mengirimkan pilihan terbaik langsung ke WhatsApp Anda.
-              </p>
+          <!-- Key Editorial Metrics -->
+          <div class="pt-2 grid grid-cols-3 gap-4 border-t border-hairline max-w-md">
+            <div>
+              <span id="heroStat1Val" class="block font-serif text-xl sm:text-2xl font-semibold text-obsidian">3.000+</span>
+              <span id="heroStat1Lbl" class="block text-[11px] tracking-[0.08em] uppercase text-neutral-500 mt-0.5">Database Aktif</span>
             </div>
+            <div class="border-l border-hairline pl-4">
+              <span id="heroStat2Val" class="block font-serif text-xl sm:text-2xl font-semibold text-obsidian">Top 1%</span>
+              <span id="heroStat2Lbl" class="block text-[11px] tracking-[0.08em] uppercase text-neutral-500 mt-0.5">Kurasi Ketat</span>
+            </div>
+            <div class="border-l border-hairline pl-4">
+              <span id="heroStat3Val" class="block font-serif text-xl sm:text-2xl font-semibold text-obsidian">100%</span>
+              <span id="heroStat3Lbl" class="block text-[11px] tracking-[0.08em] uppercase text-neutral-500 mt-0.5">Cek Legalitas</span>
+            </div>
+          </div>
+        </div>
 
-            <div class="lg:col-span-4 lg:text-right">
-              <a
-                href="https://wa.me/6281945198651?text=Halo%20Malang%20Jual%20Rumah,%20saya%20belum%20menemukan%20unit%20yang%20sesuai%20di%20katalog%20utama.%20Mohon%20bantu%20carikan%20dari%20database%203.000+%20properti%20dengan%20kriteria:%0A-%20Tipe%20Properti:%20%0A-%20Area:%20%0A-%20Budget:%20"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-wa hover:bg-[#176635] text-white text-xs font-semibold tracking-[0.14em] uppercase px-7 py-4 rounded-[2px] transition"
-              >
-                <span>Titip Cari via WhatsApp</span>
+        <!-- Right Architectural Hero Photography (6 cols) -->
+        <div class="lg:col-span-6">
+          <div class="relative aspect-[4/3] bg-neutral-100 overflow-hidden rounded-[2px] border border-hairline">
+            <img
+              id="heroMainImage"
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85"
+              alt="Arsitektur Hunian Modern Malang Raya"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/1200x900/111111/FAF9F6?text=MALANG+JUAL+RUMAH'"
+            />
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-obsidian/80 via-obsidian/30 to-transparent p-5 sm:p-6 flex items-end justify-between text-paper">
+              <div>
+                <span id="heroImgLabelText" class="block text-[10px] tracking-[0.2em] uppercase text-champagne font-semibold">Featured Collection</span>
+                <span id="heroImgCaptionText" class="block font-serif text-base sm:text-lg mt-0.5">Tidar · Soekarno-Hatta · Araya · Batu</span>
+              </div>
+              <a href="#koleksi" class="text-xs tracking-[0.14em] uppercase border-b border-paper/70 pb-0.5 hover:text-champagne hover:border-champagne transition">
+                Lihat Katalog ↓
               </a>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-  </div>
 
-  <!-- ADMIN PANEL VIEW (UNLOCKED VIA FIREBASE GOOGLE AUTH) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. CLEAN REAL-TIME FILTER BAR
+       ===================================================================== -->
+  <section id="koleksi" class="bg-paper border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-10">
+      <div class="bg-white border border-hairline rounded-[2px] p-5 sm:p-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5 items-end">
+          
+          <!-- Filter Area -->
+          <div class="lg:col-span-3">
+            <label for="filterArea" class="block text-[11px] font-semibold tracking-[0.14em] uppercase text-neutral-500 mb-2">
+              Area / Kawasan
+            </label>
+            <select
+              id="filterArea"
+              class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian transition"
+            >
+              <option value="ALL">Semua Area</option>
+              <option value="Tidar">Tidar</option>
+              <option value="Soekarno-Hatta">Soekarno-Hatta</option>
+              <option value="Klojen">Klojen</option>
+              <option value="Araya">Araya</option>
+              <option value="Sawojajar">Sawojajar</option>
+              <option value="Batu">Batu</option>
+              <option value="Dau">Dau</option>
+            </select>
+          </div>
+
+          <!-- Filter Tipe Properti -->
+          <div class="lg:col-span-3">
+            <label for="filterType" class="block text-[11px] font-semibold tracking-[0.14em] uppercase text-neutral-500 mb-2">
+              Tipe Properti
+            </label>
+            <select
+              id="filterType"
+              class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian transition"
+            >
+              <option value="ALL">Semua Tipe</option>
+              <option value="Rumah">Rumah</option>
+              <option value="Tanah">Tanah</option>
+              <option value="Ruko">Ruko</option>
+              <option value="Villa">Villa</option>
+            </select>
+          </div>
+
+          <!-- Filter Rentang Harga -->
+          <div class="lg:col-span-3">
+            <label for="filterPrice" class="block text-[11px] font-semibold tracking-[0.14em] uppercase text-neutral-500 mb-2">
+              Rentang Harga
+            </label>
+            <select
+              id="filterPrice"
+              class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian transition"
+            >
+              <option value="ALL">Semua Harga</option>
+              <option value="UNDER_600">&lt; 600 Juta</option>
+              <option value="600_1200">600 Juta – 1,2 M</option>
+              <option value="1200_2500">1,2 M – 2,5 M</option>
+              <option value="OVER_2500">&gt; 2,5 M</option>
+            </select>
+          </div>
+
+          <!-- Filter Estimasi Cicilan -->
+          <div class="lg:col-span-3">
+            <label for="filterInstallment" class="block text-[11px] font-semibold tracking-[0.14em] uppercase text-neutral-500 mb-2">
+              Estimasi Cicilan KPR
+            </label>
+            <select
+              id="filterInstallment"
+              class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian transition"
+            >
+              <option value="ALL">Semua Cicilan</option>
+              <option value="UNDER_5">&lt; 5 Jt / bln</option>
+              <option value="UNDER_10">&lt; 10 Jt / bln</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Filter Meta Info & Reset -->
+        <div class="mt-4 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3 text-xs text-neutral-500">
+          <div>
+            Menampilkan <strong id="resultCount" class="font-semibold text-obsidian">6</strong> properti terkurasi
+            <span class="hidden sm:inline mx-2 text-hairline">|</span>
+            <span class="hidden sm:inline">Asumsi KPR: DP 20%, Bunga 5,5% fix, Tenor 15 tahun</span>
+          </div>
+          <button
+            type="button"
+            id="resetFilterBtn"
+            class="text-[11px] font-semibold tracking-[0.14em] uppercase text-obsidian hover:text-champagne transition underline underline-offset-4"
+          >
+            Reset Filter
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. EDITORIAL PROPERTY COLLECTION GRID (2 COLUMNS ON DESKTOP)
+       ===================================================================== -->
+  <main class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+    <!-- Section Title -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10 gap-2">
+      <div>
+        <span class="block text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne">Curated Selection</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian mt-1">Koleksi Properti Pilihan</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-neutral-500">
+        Klik foto atau tombol detail untuk membuka simulasi KPR interaktif.
+      </p>
+    </div>
+
+    <!-- 2-Column Editorial Grid -->
+    <div id="propertyGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
+      <!-- Cards injected via JavaScript -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden bg-white border border-hairline rounded-[2px] p-12 text-center">
+      <span class="block text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne">Pencarian Tidak Ditemukan</span>
+      <h3 class="font-serif text-2xl font-semibold text-obsidian mt-2">Belum Ada Unit di Kurasi Utama yang Sesuai</h3>
+      <p class="mt-2 text-sm text-neutral-600 max-w-lg mx-auto leading-relaxed">
+        Silakan atur ulang filter di atas, atau hubungi agen kami untuk menelusuri <strong class="text-obsidian">3.000+ database properti</strong> privat lainnya di seluruh Malang Raya.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-4">
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="px-6 py-3 border border-obsidian text-obsidian hover:bg-obsidian hover:text-white text-xs font-semibold tracking-[0.14em] uppercase rounded-[2px] transition"
+        >
+          Tampilkan Semua Koleksi
+        </button>
+        <a
+          href="https://wa.me/6281945198651?text=Halo%20Malang%20Jual%20Rumah,%20saya%20sedang%20mencari%20properti%20dengan%20kriteria%20khusus%20di%20Malang%20Raya.%20Mohon%20bantuannya."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-6 py-3 bg-wa hover:bg-[#176635] text-white text-xs font-semibold tracking-[0.14em] uppercase rounded-[2px] transition"
+        >
+          Konsultasi Pencarian via WA
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       5. EDITORIAL SECTION: STANDAR KURASI KAMI (3 COLUMNS)
+       ===================================================================== -->
+  <section id="kurasi" class="bg-white border-y border-hairline py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="max-w-2xl mb-12 sm:mb-16">
+        <span class="block text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne">Our Curation Philosophy</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-obsidian mt-2 leading-tight">
+          Standar Kurasi Kami
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-neutral-600 leading-relaxed">
+          Kami tidak menampilkan ribuan listing yang membingungkan. Setiap properti pada halaman ini melewati proses penyaringan ketat dari 3.000+ database aktif kami.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+        <!-- Pillar 01 -->
+        <div class="pt-6 border-t border-obsidian">
+          <span class="font-serif text-sm italic text-champagne">01. Legalitas Terverifikasi</span>
+          <h3 class="font-serif text-xl font-semibold text-obsidian mt-2">Kepastian Hukum &amp; Dokumen</h3>
+          <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+            Setiap unit wajib memiliki status kepemilikan yang jelas (SHM / SHGB aktif), bebas sengketa, dan siap diproses baik secara tunai maupun pembiayaan KPR perbankan.
+          </p>
+        </div>
+
+        <!-- Pillar 02 -->
+        <div class="pt-6 border-t border-obsidian">
+          <span class="font-serif text-sm italic text-champagne">02. Lokasi &amp; Akses Strategis</span>
+          <h3 class="font-serif text-xl font-semibold text-obsidian mt-2">Fundamental Kawasan Kuat</h3>
+          <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+            Memprioritaskan kawasan dengan pertumbuhan nilai tinggi di Malang Raya—dekat pusat pendidikan, akses gerbang tol, fasilitas kesehatan, serta lingkungan hunian yang tertata.
+          </p>
+        </div>
+
+        <!-- Pillar 03 -->
+        <div class="pt-6 border-t border-obsidian">
+          <span class="font-serif text-sm italic text-champagne">03. Valuasi Harga Rasional</span>
+          <p class="font-serif text-xl font-semibold text-obsidian mt-2">Indikator Best Value</p>
+          <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+            Kami membandingkan harga penawaran dengan nilai pasar aktual di sekitar lokasi. Hanya properti dengan harga wajar atau di bawah rata-rata pasar yang masuk kategori Best Value.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. PRIVATE CONCIERGE / TITIP CARI (3.000+ DATABASE)
+       ===================================================================== -->
+  <section id="konsultasi" class="bg-paper py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="bg-obsidian text-paper rounded-[2px] p-8 sm:p-12 lg:p-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <span class="inline-block text-[11px] font-semibold tracking-[0.22em] uppercase text-champagne">
+              Private Concierge · 3.000+ Database Malang Raya
+            </span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-semibold leading-tight text-white">
+              Belum menemukan kriteria yang sesuai?
+            </h2>
+            <p class="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
+              Katalog utama hanya menampilkan sebagian kecil dari inventaris kami. Sampaikan preferensi lokasi, luas tanah, atau anggaran Anda—agen kami akan menelusuri <strong class="text-white font-semibold">3.000+ database properti</strong> di Malang &amp; Batu dan mengirimkan pilihan terbaik langsung ke WhatsApp Anda.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 lg:text-right">
+            <a
+              href="https://wa.me/6281945198651?text=Halo%20Malang%20Jual%20Rumah,%20saya%20belum%20menemukan%20unit%20yang%20sesuai%20di%20katalog%20utama.%20Mohon%20bantu%20carikan%20dari%20database%203.000+%20properti%20dengan%20kriteria:%0A-%20Tipe%20Properti:%20%0A-%20Area:%20%0A-%20Budget:%20"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-wa hover:bg-[#176635] text-white text-xs font-semibold tracking-[0.14em] uppercase px-7 py-4 rounded-[2px] transition"
+            >
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              <span>Titip Cari via WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div><!-- End #publicCatalogView -->
+
+  <!-- =====================================================================
+       ADMIN PANEL VIEW (HIDDEN BY DEFAULT, UNLOCKED VIA PIN)
+       ===================================================================== -->
   <section id="adminDashboardView" class="hidden bg-paper min-h-[80vh] py-10 sm:py-14">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
+      
+      <!-- Admin Top Bar & Storage Status -->
       <div class="bg-white border border-hairline rounded-[2px] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
           <div class="flex flex-wrap items-center gap-3">
@@ -344,7 +441,6 @@
             <span id="storageSyncBadge" class="px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase bg-paper border border-hairline text-neutral-600 rounded-[2px]">
               Mode Penyimpanan: Lokal Browser
             </span>
-            <span id="adminUserEmailBadge" class="px-2.5 py-1 text-[10px] font-semibold tracking-[0.08em] bg-champagne/15 text-obsidian rounded-[2px]"></span>
           </div>
           <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian mt-2.5">
             Manajemen Koleksi Terkurasi
@@ -354,134 +450,366 @@
           </p>
         </div>
 
+        <!-- Backup & Logout Actions -->
         <div class="flex flex-wrap items-center gap-3">
-          <button type="button" onclick="exportPropertiesToCsv()" class="px-4 py-2.5 border border-hairline bg-paper hover:border-obsidian text-obsidian text-[11px] font-semibold tracking-[0.12em] uppercase rounded-[2px] transition">
+          <button
+            type="button"
+            onclick="exportPropertiesToCsv()"
+            class="px-4 py-2.5 border border-hairline bg-paper hover:border-obsidian text-obsidian text-[11px] font-semibold tracking-[0.12em] uppercase rounded-[2px] transition"
+          >
             Export CSV
           </button>
           <label class="px-4 py-2.5 border border-hairline bg-paper hover:border-obsidian text-obsidian text-[11px] font-semibold tracking-[0.12em] uppercase rounded-[2px] transition cursor-pointer">
             <span>Import CSV</span>
             <input type="file" id="importCsvInput" accept=".csv" class="hidden" />
           </label>
-          <button type="button" onclick="lockAdminSession()" class="px-4 py-2.5 border border-red-200 bg-red-50 hover:bg-red-600 text-red-700 hover:text-white text-[11px] font-semibold tracking-[0.12em] uppercase rounded-[2px] transition">
-            Logout Google
+          <button
+            type="button"
+            onclick="lockAdminSession()"
+            class="px-4 py-2.5 border border-red-200 bg-red-50 hover:bg-red-600 text-red-700 hover:text-white text-[11px] font-semibold tracking-[0.12em] uppercase rounded-[2px] transition"
+          >
+            Kunci Admin
           </button>
         </div>
       </div>
 
+      <!-- Main Admin Grid: Left Form (5 Cols) & Right Listing Table (7 Cols) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Left Form -->
+        
+        <!-- Left Column: Property Input / Edit Form -->
         <div class="lg:col-span-5 bg-white border border-hairline rounded-[2px] p-6 sm:p-7">
           <div class="flex items-center justify-between pb-4 border-b border-hairline">
             <div>
               <span class="block text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne">Property Editor</span>
-              <h2 id="adminFormHeading" class="font-serif text-xl font-semibold text-obsidian mt-0.5">Tambah Unit Baru</h2>
+              <h2 id="adminFormHeading" class="font-serif text-xl font-semibold text-obsidian mt-0.5">
+                Tambah Unit Baru
+              </h2>
             </div>
-            <button type="button" id="adminCancelEditBtn" onclick="resetAdminForm()" class="hidden text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-500 hover:text-obsidian underline underline-offset-4">
+            <button
+              type="button"
+              id="adminCancelEditBtn"
+              onclick="resetAdminForm()"
+              class="hidden text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-500 hover:text-obsidian underline underline-offset-4"
+            >
               Batal Edit
             </button>
           </div>
 
           <form id="adminPropertyForm" class="mt-5 space-y-4">
             <input type="hidden" id="adminPropId" value="" />
+
+            <!-- Judul Properti -->
             <div>
-              <label for="adminTitle" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Judul Properti *</label>
-              <input type="text" id="adminTitle" required placeholder="Contoh: Modern Tropical Residence Dekat UB" class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian" />
+              <label for="adminTitle" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">
+                Judul Properti *
+              </label>
+              <input
+                type="text"
+                id="adminTitle"
+                required
+                placeholder="Contoh: Modern Tropical Residence Dekat UB"
+                class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+              />
             </div>
+
+            <!-- Area & Lokasi Lengkap -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label for="adminArea" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Kawasan / Area *</label>
-                <input type="text" id="adminArea" list="malangAreaSuggestions" required placeholder="Misal: Tidar / Klojen" class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian" />
+                <label for="adminArea" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">
+                  Kawasan / Area *
+                </label>
+                <input
+                  type="text"
+                  id="adminArea"
+                  list="malangAreaSuggestions"
+                  required
+                  placeholder="Misal: Tidar / Klojen"
+                  class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+                />
                 <datalist id="malangAreaSuggestions">
-                  <option value="Tidar"></option><option value="Soekarno-Hatta"></option><option value="Klojen"></option>
-                  <option value="Araya"></option><option value="Sawojajar"></option><option value="Batu"></option><option value="Dau"></option>
+                  <option value="Tidar"></option>
+                  <option value="Soekarno-Hatta"></option>
+                  <option value="Klojen"></option>
+                  <option value="Araya"></option>
+                  <option value="Sawojajar"></option>
+                  <option value="Batu"></option>
+                  <option value="Dau"></option>
+                  <option value="Dieng"></option>
+                  <option value="Ijen"></option>
                 </datalist>
               </div>
               <div>
-                <label for="adminLocation" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Sub-Lokasi / Kecamatan *</label>
-                <input type="text" id="adminLocation" required placeholder="Misal: Klojen · Kota Malang" class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian" />
+                <label for="adminLocation" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">
+                  Sub-Lokasi / Kecamatan *
+                </label>
+                <input
+                  type="text"
+                  id="adminLocation"
+                  required
+                  placeholder="Misal: Klojen · Kota Malang"
+                  class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+                />
               </div>
             </div>
+
+            <!-- Tipe, Badge, & Sertifikat -->
             <div class="grid grid-cols-3 gap-3">
               <div>
-                <label for="adminType" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Tipe</label>
-                <select id="adminType" class="w-full px-3 py-2.5 text-sm bg-paper border border-hairline rounded-[2px]">
-                  <option value="Rumah">Rumah</option><option value="Tanah">Tanah</option><option value="Ruko">Ruko</option><option value="Villa">Villa</option>
+                <label for="adminType" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">
+                  Tipe
+                </label>
+                <select
+                  id="adminType"
+                  class="w-full px-3 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+                >
+                  <option value="Rumah">Rumah</option>
+                  <option value="Tanah">Tanah</option>
+                  <option value="Ruko">Ruko</option>
+                  <option value="Villa">Villa</option>
                 </select>
               </div>
               <div>
-                <label for="adminBadge" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Badge</label>
-                <select id="adminBadge" class="w-full px-3 py-2.5 text-sm bg-paper border border-hairline rounded-[2px]">
-                  <option value="BEST VALUE">BEST VALUE</option><option value="SIAP HUNI">SIAP HUNI</option><option value="NEGO">NEGO</option><option value="EXCLUSIVE">EXCLUSIVE</option>
+                <label for="adminBadge" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">
+                  Badge Label
+                </label>
+                <select
+                  id="adminBadge"
+                  class="w-full px-3 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+                >
+                  <option value="BEST VALUE">BEST VALUE</option>
+                  <option value="SIAP HUNI">SIAP HUNI</option>
+                  <option value="NEGO">NEGO</option>
+                  <option value="EXCLUSIVE">EXCLUSIVE</option>
                 </select>
               </div>
               <div>
-                <label for="adminLegal" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Sertifikat</label>
-                <select id="adminLegal" class="w-full px-3 py-2.5 text-sm bg-paper border border-hairline rounded-[2px]">
-                  <option value="SHM">SHM</option><option value="SHGB">SHGB</option><option value="PPJB">PPJB</option>
+                <label for="adminLegal" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">
+                  Sertifikat
+                </label>
+                <select
+                  id="adminLegal"
+                  class="w-full px-3 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+                >
+                  <option value="SHM">SHM</option>
+                  <option value="SHGB">SHGB</option>
+                  <option value="PPJB">PPJB</option>
                 </select>
               </div>
             </div>
+
+            <!-- Harga dengan Pemisah Ribuan Otomatis -->
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <label for="adminPriceFormatted" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600">Harga Penawaran (Rp) *</label>
-                <span id="adminPricePreviewText" class="text-[11px] font-serif font-semibold text-champagne">Rp 0</span>
+                <label for="adminPriceFormatted" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600">
+                  Harga Penawaran (Rp) *
+                </label>
+                <span id="adminPricePreviewText" class="text-[11px] font-serif font-semibold text-champagne">
+                  Rp 0
+                </span>
               </div>
               <div class="relative">
                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-neutral-500">Rp</span>
-                <input type="text" id="adminPriceFormatted" inputmode="numeric" required placeholder="950.000.000" class="w-full pl-10 pr-3.5 py-2.5 text-sm font-semibold bg-paper border border-hairline rounded-[2px]" />
+                <input
+                  type="text"
+                  id="adminPriceFormatted"
+                  inputmode="numeric"
+                  required
+                  placeholder="950.000.000"
+                  class="w-full pl-10 pr-3.5 py-2.5 text-sm font-semibold bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+                />
               </div>
             </div>
+
+            <!-- Spesifikasi LT, LB, KT, KM -->
             <div class="grid grid-cols-4 gap-2.5">
-              <div><label for="adminLt" class="block text-[10px] font-semibold uppercase text-neutral-600 mb-1">LT (m²) *</label><input type="number" id="adminLt" min="0" required class="w-full px-2.5 py-2 text-sm bg-paper border border-hairline rounded-[2px]" /></div>
-              <div><label for="adminLb" class="block text-[10px] font-semibold uppercase text-neutral-600 mb-1">LB (m²)</label><input type="number" id="adminLb" min="0" class="w-full px-2.5 py-2 text-sm bg-paper border border-hairline rounded-[2px]" /></div>
-              <div><label for="adminKt" class="block text-[10px] font-semibold uppercase text-neutral-600 mb-1">KT</label><input type="number" id="adminKt" min="0" class="w-full px-2.5 py-2 text-sm bg-paper border border-hairline rounded-[2px]" /></div>
-              <div><label for="adminKm" class="block text-[10px] font-semibold uppercase text-neutral-600 mb-1">KM</label><input type="number" id="adminKm" min="0" class="w-full px-2.5 py-2 text-sm bg-paper border border-hairline rounded-[2px]" /></div>
-            </div>
-            <div>
-              <label for="adminImage" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Link Foto Utama (URL)</label>
-              <input type="url" id="adminImage" placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px]" />
-              <div id="adminImagePreviewWrap" class="hidden mt-2.5 aspect-[16/9] bg-neutral-100 border border-hairline rounded-[2px] overflow-hidden">
-                <img id="adminImagePreview" src="" alt="Pratinjau Foto Unit" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x450/111111/FAF9F6?text=URL+FOTO+TIDAK+VALID'" />
+              <div>
+                <label for="adminLt" class="block text-[10px] font-semibold tracking-[0.1em] uppercase text-neutral-600 mb-1">
+                  LT (m²) *
+                </label>
+                <input
+                  type="number"
+                  id="adminLt"
+                  min="0"
+                  required
+                  placeholder="100"
+                  class="w-full px-2.5 py-2 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+                />
+              </div>
+              <div>
+                <label for="adminLb" class="block text-[10px] font-semibold tracking-[0.1em] uppercase text-neutral-600 mb-1">
+                  LB (m²)
+                </label>
+                <input
+                  type="number"
+                  id="adminLb"
+                  min="0"
+                  placeholder="120"
+                  class="w-full px-2.5 py-2 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+                />
+              </div>
+              <div>
+                <label for="adminKt" class="block text-[10px] font-semibold tracking-[0.1em] uppercase text-neutral-600 mb-1">
+                  KT
+                </label>
+                <input
+                  type="number"
+                  id="adminKt"
+                  min="0"
+                  placeholder="3"
+                  class="w-full px-2.5 py-2 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+                />
+              </div>
+              <div>
+                <label for="adminKm" class="block text-[10px] font-semibold tracking-[0.1em] uppercase text-neutral-600 mb-1">
+                  KM
+                </label>
+                <input
+                  type="number"
+                  id="adminKm"
+                  min="0"
+                  placeholder="2"
+                  class="w-full px-2.5 py-2 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+                />
               </div>
             </div>
+
+            <!-- URL Foto & Live Preview -->
             <div>
-              <label for="adminDescription" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Deskripsi &amp; Keunggulan Lokasi</label>
-              <textarea id="adminDescription" rows="3" class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px]"></textarea>
+              <label for="adminImage" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">
+                Link Foto Utama &amp; Galeri (URL)
+              </label>
+              <textarea
+                id="adminImage"
+                rows="3"
+                placeholder="Paste URL foto utama di baris 1, lalu foto tambahan di baris berikutnya (1 URL per baris)&#10;https://images.unsplash.com/foto-1.jpg&#10;https://images.unsplash.com/foto-2.jpg"
+                class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+              ></textarea>
+              <p class="mt-1 text-[10px] text-neutral-500">
+                Baris pertama otomatis menjadi foto sampul kartu. Bisa masukkan banyak foto (1 link per baris).
+              </p>
+              <div id="adminImagePreviewWrap" class="hidden mt-2.5 grid grid-cols-3 gap-2">
+                <!-- Thumbnail previews populated by JS -->
+              </div>
             </div>
-            <button type="submit" id="adminSubmitBtn" class="w-full py-3.5 px-5 bg-obsidian hover:bg-champagne text-white text-xs font-semibold tracking-[0.16em] uppercase rounded-[2px] transition">
-              Simpan ke Katalog
-            </button>
+
+            <!-- Deskripsi & Selling Points -->
+            <div>
+              <label for="adminDescription" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-600 mb-1.5">
+                Deskripsi &amp; Keunggulan Lokasi
+              </label>
+              <textarea
+                id="adminDescription"
+                rows="3"
+                placeholder="Jelaskan akses jalan, lingkungan sekitar, dan nilai lebih unit..."
+                class="w-full px-3.5 py-2.5 text-sm bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+              ></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-2">
+              <button
+                type="submit"
+                id="adminSubmitBtn"
+                class="w-full py-3.5 px-5 bg-obsidian hover:bg-champagne text-white text-xs font-semibold tracking-[0.16em] uppercase rounded-[2px] transition"
+              >
+                Simpan ke Katalog
+              </button>
+            </div>
           </form>
 
+          <!-- KPR Global Parameters Card -->
           <div class="mt-8 pt-6 border-t border-hairline space-y-3">
-            <span class="block text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne">Default Kalkulator KPR</span>
+            <span class="block text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne">
+              Default Kalkulator KPR
+            </span>
             <div class="grid grid-cols-3 gap-2.5">
-              <div><label for="adminDefaultDp" class="block text-[10px] font-semibold uppercase text-neutral-500 mb-1">DP (%)</label><input type="number" id="adminDefaultDp" min="5" max="70" step="5" class="w-full px-2.5 py-2 text-xs bg-paper border border-hairline rounded-[2px]" /></div>
-              <div><label for="adminDefaultRate" class="block text-[10px] font-semibold uppercase text-neutral-500 mb-1">Bunga (%)</label><input type="number" id="adminDefaultRate" min="1" max="20" step="0.25" class="w-full px-2.5 py-2 text-xs bg-paper border border-hairline rounded-[2px]" /></div>
-              <div><label for="adminDefaultTenor" class="block text-[10px] font-semibold uppercase text-neutral-500 mb-1">Tenor (Thn)</label><input type="number" id="adminDefaultTenor" min="5" max="25" step="5" class="w-full px-2.5 py-2 text-xs bg-paper border border-hairline rounded-[2px]" /></div>
+              <div>
+                <label for="adminDefaultDp" class="block text-[10px] font-semibold uppercase text-neutral-500 mb-1">DP (%)</label>
+                <input type="number" id="adminDefaultDp" min="5" max="70" step="5" class="w-full px-2.5 py-2 text-xs bg-paper border border-hairline rounded-[2px]" />
+              </div>
+              <div>
+                <label for="adminDefaultRate" class="block text-[10px] font-semibold uppercase text-neutral-500 mb-1">Bunga (%)</label>
+                <input type="number" id="adminDefaultRate" min="1" max="20" step="0.25" class="w-full px-2.5 py-2 text-xs bg-paper border border-hairline rounded-[2px]" />
+              </div>
+              <div>
+                <label for="adminDefaultTenor" class="block text-[10px] font-semibold uppercase text-neutral-500 mb-1">Tenor (Thn)</label>
+                <input type="number" id="adminDefaultTenor" min="5" max="25" step="5" class="w-full px-2.5 py-2 text-xs bg-paper border border-hairline rounded-[2px]" />
+              </div>
             </div>
-            <button type="button" onclick="saveGlobalKprSettings()" class="w-full py-2.5 px-4 border border-obsidian bg-white hover:bg-obsidian text-obsidian hover:text-white text-[11px] font-semibold tracking-[0.12em] uppercase rounded-[2px] transition">
+            <button
+              type="button"
+              onclick="saveGlobalKprSettings()"
+              class="w-full py-2.5 px-4 border border-obsidian bg-white hover:bg-obsidian text-obsidian hover:text-white text-[11px] font-semibold tracking-[0.12em] uppercase rounded-[2px] transition"
+            >
               Terapkan Parameter KPR
             </button>
           </div>
+
+          <!-- Edit Halaman Depan (Hero Section) Card -->
+          <div class="mt-8 pt-6 border-t border-hairline space-y-3.5">
+            <div class="flex items-center justify-between">
+              <span class="block text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne">
+                Edit Halaman Depan (Hero)
+              </span>
+              <button
+                type="button"
+                onclick="resetHeroSettings()"
+                class="text-[10px] font-semibold uppercase text-neutral-400 hover:text-obsidian underline underline-offset-2"
+              >
+                Reset Default
+              </button>
+            </div>
+            <div class="space-y-2.5">
+              <div>
+                <label for="adminHeroEyebrow" class="block text-[10px] font-semibold uppercase text-neutral-500 mb-1">Label Atas (Eyebrow)</label>
+                <input type="text" id="adminHeroEyebrow" class="w-full px-3 py-2 text-xs bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian" />
+              </div>
+              <div>
+                <label for="adminHeroTitle" class="block text-[10px] font-semibold uppercase text-neutral-500 mb-1">Judul Besar (Headline)</label>
+                <input type="text" id="adminHeroTitle" class="w-full px-3 py-2 text-xs bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian" />
+              </div>
+              <div>
+                <label for="adminHeroDesc" class="block text-[10px] font-semibold uppercase text-neutral-500 mb-1">Paragraf Deskripsi</label>
+                <textarea id="adminHeroDesc" rows="3" class="w-full px-3 py-2 text-xs bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"></textarea>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input type="text" id="adminHeroStat1Val" placeholder="3.000+" class="px-2.5 py-1.5 text-xs bg-paper border border-hairline rounded-[2px]" />
+                <input type="text" id="adminHeroStat1Lbl" placeholder="Database Aktif" class="px-2.5 py-1.5 text-xs bg-paper border border-hairline rounded-[2px]" />
+                <input type="text" id="adminHeroStat2Val" placeholder="Top 1%" class="px-2.5 py-1.5 text-xs bg-paper border border-hairline rounded-[2px]" />
+                <input type="text" id="adminHeroStat2Lbl" placeholder="Kurasi Ketat" class="px-2.5 py-1.5 text-xs bg-paper border border-hairline rounded-[2px]" />
+                <input type="text" id="adminHeroStat3Val" placeholder="100%" class="px-2.5 py-1.5 text-xs bg-paper border border-hairline rounded-[2px]" />
+                <input type="text" id="adminHeroStat3Lbl" placeholder="Cek Legalitas" class="px-2.5 py-1.5 text-xs bg-paper border border-hairline rounded-[2px]" />
+              </div>
+              <div>
+                <label for="adminHeroImage" class="block text-[10px] font-semibold uppercase text-neutral-500 mb-1">URL Foto Utama Hero</label>
+                <input type="url" id="adminHeroImage" class="w-full px-3 py-2 text-xs bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="adminHeroImgLabel" class="block text-[10px] font-semibold uppercase text-neutral-500 mb-1">Label Foto</label>
+                  <input type="text" id="adminHeroImgLabel" class="w-full px-2.5 py-1.5 text-xs bg-paper border border-hairline rounded-[2px]" />
+                </div>
+                <div>
+                  <label for="adminHeroImgCaption" class="block text-[10px] font-semibold uppercase text-neutral-500 mb-1">Teks Bawah Foto</label>
+                  <input type="text" id="adminHeroImgCaption" class="w-full px-2.5 py-1.5 text-xs bg-paper border border-hairline rounded-[2px]" />
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="saveHeroSettings()"
+              class="w-full py-2.5 px-4 bg-obsidian hover:bg-champagne text-white text-[11px] font-semibold tracking-[0.12em] uppercase rounded-[2px] transition"
+            >
+              Simpan Halaman Depan
+            </button>
+          </div>
         </div>
 
-        <!-- Right List -->
-        <div class="lg:col-span-7 bg-white border border-hairline rounded-[2px] p-6 sm:p-7 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-hairline">
-            <div>
-              <span class="block text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne">Active Inventory</span>
-              <h2 class="font-serif text-xl font-semibold text-obsidian mt-0.5">Daftar Unit Tayang (<span id="adminTotalCount">0</span>)</h2>
-            </div>
-            <input type="text" id="adminSearchInput" placeholder="Cari judul atau area..." class="w-full sm:w-64 px-3.5 py-2 text-xs bg-paper border border-hairline rounded-[2px]" />
-          </div>
-          <div id="adminPropertyList" class="space-y-4"></div>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- Minimalist Footer -->
   <footer class="bg-white border-t border-hairline py-10">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
       <div class="flex flex-wrap items-center gap-2">
@@ -491,155 +819,363 @@
       </div>
       <div>
         Direct Line WhatsApp:
-        <a href="https://wa.me/6281945198651" target="_blank" rel="noopener noreferrer" class="font-semibold text-obsidian hover:text-champagne transition ml-1">+62 819-4519-8651</a>
+        <a href="https://wa.me/6281945198651" target="_blank" rel="noopener noreferrer" class="font-semibold text-obsidian hover:text-champagne transition ml-1">
+          +62 819-4519-8651
+        </a>
       </div>
     </div>
   </footer>
 
-  <!-- GOOGLE AUTH ADMIN LOGIN MODAL -->
-  <div id="adminAuthModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+  <!-- =====================================================================
+       ADMIN PIN UNLOCK MODAL (NO BROWSER PROMPT/ALERT)
+       ===================================================================== -->
+  <div
+    id="adminPinModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pinModalTitle"
+  >
     <div class="w-full max-w-sm bg-white border border-hairline rounded-[2px] p-6 sm:p-8 shadow-2xl space-y-5">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="block text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne">Firebase Authentication</span>
-          <h3 class="font-serif text-xl font-semibold text-obsidian mt-1">Login Admin Google</h3>
+          <span class="block text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne">Restricted Access</span>
+          <h3 id="pinModalTitle" class="font-serif text-xl font-semibold text-obsidian mt-1">Verifikasi PIN Admin</h3>
         </div>
-        <button type="button" onclick="closeAuthModal()" aria-label="Tutup" class="w-8 h-8 flex items-center justify-center border border-hairline text-obsidian hover:bg-obsidian hover:text-white rounded-[2px] transition">✕</button>
+        <button
+          type="button"
+          onclick="closePinModal()"
+          aria-label="Tutup"
+          class="w-8 h-8 flex items-center justify-center border border-hairline text-obsidian hover:bg-obsidian hover:text-white rounded-[2px] transition"
+        >
+          ✕
+        </button>
       </div>
 
-      <p class="text-xs text-neutral-600 leading-relaxed">
-        Masuk menggunakan akun Google admin yang terdaftar untuk mengelola katalog dan mengunci akses di Firestore.
-      </p>
+      <form id="adminPinForm" class="space-y-4">
+        <div>
+          <label for="adminPinInput" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-500 mb-1.5">
+            Masukkan PIN Agen
+          </label>
+          <input
+            type="password"
+            id="adminPinInput"
+            inputmode="numeric"
+            maxlength="10"
+            required
+            placeholder="••••••"
+            class="w-full px-4 py-3 text-center text-lg tracking-[0.35em] font-semibold bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+          />
+          <p id="adminPinError" class="hidden mt-2 text-xs text-red-600 font-medium">
+            PIN tidak sesuai. Silakan periksa kembali.
+          </p>
+        </div>
 
-      <p id="adminAuthError" class="hidden text-xs text-red-600 font-medium bg-red-50 border border-red-200 p-3 rounded-[2px]"></p>
-
-      <button
-        type="button"
-        id="btnGoogleLogin"
-        class="w-full py-3.5 bg-obsidian hover:bg-champagne text-white text-xs font-semibold tracking-[0.14em] uppercase rounded-[2px] transition"
-      >
-        Masuk dengan Google
-      </button>
+        <button
+          type="submit"
+          class="w-full py-3 bg-obsidian hover:bg-champagne text-white text-xs font-semibold tracking-[0.16em] uppercase rounded-[2px] transition"
+        >
+          Buka Panel Admin
+        </button>
+      </form>
     </div>
   </div>
 
-  <!-- TOAST -->
-  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 bg-obsidian text-paper border border-champagne/40 px-5 py-3.5 rounded-[2px] shadow-xl text-xs font-medium tracking-wide">
+  <!-- Custom Non-Blocking Toast Notification -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 bg-obsidian text-paper border border-champagne/40 px-5 py-3.5 rounded-[2px] shadow-xl text-xs font-medium tracking-wide"
+  >
     <span class="w-2 h-2 rounded-full bg-champagne shrink-0"></span>
     <span id="toastMessage">Perubahan berhasil disimpan.</span>
   </div>
 
-  <!-- DETAIL MODAL -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true">
+  <!-- =====================================================================
+       7. EDITORIAL MODAL DETAIL & INTERACTIVE KPR SIMULATOR
+       ===================================================================== -->
+  <div
+    id="detailModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-sm overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
     <div class="relative w-full max-w-5xl bg-white border border-hairline rounded-[2px] shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      
+      <!-- Modal Top Header -->
       <div class="flex items-center justify-between px-6 sm:px-8 py-4 border-b border-hairline bg-paper sticky top-0 z-10">
         <div class="flex items-center gap-3">
-          <span id="modalBadge" class="px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase bg-obsidian text-paper rounded-[2px]">BEST VALUE</span>
-          <span id="modalTypeBadge" class="text-[11px] font-medium tracking-[0.14em] uppercase text-neutral-500">Rumah</span>
+          <span id="modalBadge" class="px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase bg-obsidian text-paper rounded-[2px]">
+            BEST VALUE
+          </span>
+          <span id="modalTypeBadge" class="text-[11px] font-medium tracking-[0.14em] uppercase text-neutral-500">
+            Rumah
+          </span>
         </div>
-        <button type="button" id="closeModalBtn" aria-label="Tutup jendela" class="w-9 h-9 flex items-center justify-center border border-hairline bg-white hover:bg-obsidian hover:text-white text-obsidian rounded-[2px] transition">✕</button>
+        <button
+          type="button"
+          id="closeModalBtn"
+          aria-label="Tutup jendela"
+          class="w-9 h-9 flex items-center justify-center border border-hairline bg-white hover:bg-obsidian hover:text-white text-obsidian rounded-[2px] transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
 
+      <!-- Modal Scrollable Content -->
       <div class="overflow-y-auto p-6 sm:p-8 lg:p-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          
+          <!-- Left Column: Architectural Photo, Specs, Location Selling Points (7 cols) -->
           <div class="lg:col-span-7 space-y-6">
-            <div class="aspect-[16/10] bg-neutral-100 border border-hairline rounded-[2px] overflow-hidden">
-              <img id="modalImage" src="" alt="Foto Properti" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/900x560/111111/FAF9F6?text=MALANG+JUAL+RUMAH'" />
+            <div class="space-y-2.5">
+              <div onclick="openImageLightbox()" title="Klik untuk perbesar foto" class="group relative aspect-[16/10] bg-neutral-100 border border-hairline rounded-[2px] overflow-hidden cursor-zoom-in">
+                <img
+                  id="modalImage"
+                  src=""
+                  alt="Foto Properti"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  onerror="this.src='https://placehold.co/900x560/111111/FAF9F6?text=MALANG+JUAL+RUMAH'"
+                />
+                <!-- Nav Arrows (Shown when > 1 photo) -->
+                <button
+                  type="button"
+                  id="modalPrevImgBtn"
+                  onclick="event.stopPropagation(); navigateGallery(-1)"
+                  aria-label="Foto sebelumnya"
+                  class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 items-center justify-center bg-obsidian/75 hover:bg-obsidian text-paper rounded-[2px] transition"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  id="modalNextImgBtn"
+                  onclick="event.stopPropagation(); navigateGallery(1)"
+                  aria-label="Foto berikutnya"
+                  class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 items-center justify-center bg-obsidian/75 hover:bg-obsidian text-paper rounded-[2px] transition"
+                >
+                  ›
+                </button>
+                <span id="modalImageCounter" class="hidden absolute bottom-3 left-3 bg-obsidian/80 text-paper text-[10px] font-semibold tracking-[0.14em] uppercase px-2.5 py-1 rounded-[2px]">
+                  1 / 1
+                </span>
+                <span class="absolute bottom-3 right-3 bg-obsidian/80 text-paper text-[10px] font-semibold tracking-[0.14em] uppercase px-3 py-1.5 rounded-[2px] flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0zM11 8v6M8 11h6" />
+                  </svg>
+                  <span>Perbesar</span>
+                </span>
+              </div>
+              <!-- Thumbnail Strip -->
+              <div id="modalThumbnails" class="hidden flex gap-2 overflow-x-auto pb-1">
+                <!-- Populated dynamically -->
+              </div>
             </div>
+
             <div>
-              <span id="modalLocation" class="block text-xs font-semibold tracking-[0.16em] uppercase text-champagne">Lokasi Kawasan</span>
-              <h2 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian mt-1.5 leading-snug">Judul Properti</h2>
-              <div id="modalPrice" class="mt-3 font-serif text-2xl sm:text-3xl font-semibold text-obsidian whitespace-nowrap">Rp 1,45 Miliar</div>
+              <span id="modalLocation" class="block text-xs font-semibold tracking-[0.16em] uppercase text-champagne">
+                Lokasi Kawasan
+              </span>
+              <h2 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian mt-1.5 leading-snug">
+                Judul Properti
+              </h2>
+              <div id="modalPrice" class="mt-3 font-serif text-2xl sm:text-3xl font-semibold text-obsidian whitespace-nowrap">
+                Rp 1,45 Miliar
+              </div>
             </div>
-            <div id="modalSpecsGrid" class="grid grid-cols-2 sm:grid-cols-5 border-y border-hairline py-4 gap-4"></div>
+
+            <!-- Horizontal Spec Table -->
+            <div id="modalSpecsGrid" class="grid grid-cols-2 sm:grid-cols-5 border-y border-hairline py-4 gap-4">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Description -->
             <div class="space-y-2">
-              <h3 class="text-[11px] font-semibold tracking-[0.16em] uppercase text-neutral-500">Deskripsi &amp; Keunggulan Lokasi</h3>
-              <p id="modalDescription" class="text-sm text-neutral-700 leading-relaxed"></p>
+              <h3 class="text-[11px] font-semibold tracking-[0.16em] uppercase text-neutral-500">
+                Deskripsi &amp; Keunggulan Lokasi
+              </h3>
+              <p id="modalDescription" class="text-sm text-neutral-700 leading-relaxed">
+                Deskripsi properti.
+              </p>
             </div>
           </div>
 
+          <!-- Right Column: Interactive KPR Calculator (5 cols) -->
           <div class="lg:col-span-5">
             <div class="bg-paper border border-hairline rounded-[2px] p-6 space-y-5">
-              <div class="border-b border-hairline pb-3.5">
-                <span class="block text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne">Mortgage Estimator</span>
-                <h3 class="font-serif text-lg font-semibold text-obsidian mt-0.5">Simulasi Cicilan KPR</h3>
+              <div class="border-b border-hairline pb-3.5 flex items-center justify-between">
+                <div>
+                  <span class="block text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne">Mortgage Estimator</span>
+                  <h3 class="font-serif text-lg font-semibold text-obsidian mt-0.5">Simulasi Cicilan KPR</h3>
+                </div>
               </div>
+
               <p id="kprLandNote" class="hidden text-xs bg-white text-neutral-700 border border-hairline p-3 rounded-[2px] leading-relaxed">
                 <strong class="text-obsidian">Catatan Aset Tanah:</strong> Simulasi menggunakan acuan Kredit Pemilikan Tanah (KPT) bank dengan tenor umum 5–10 tahun.
               </p>
+
+              <!-- DP Slider -->
               <div>
                 <div class="flex justify-between text-xs mb-2">
                   <span class="font-medium text-neutral-600">Uang Muka (DP)</span>
-                  <span class="font-semibold text-obsidian whitespace-nowrap"><span id="kprDpPercentLabel">20</span>% (<span id="kprDpAmountLabel">Rp 290 Juta</span>)</span>
+                  <span class="font-semibold text-obsidian whitespace-nowrap">
+                    <span id="kprDpPercentLabel">20</span>% (<span id="kprDpAmountLabel">Rp 290 Juta</span>)
+                  </span>
                 </div>
                 <input type="range" id="kprDpSlider" min="10" max="50" step="5" value="20" class="w-full" />
+                <div class="flex justify-between text-[10px] text-neutral-400 mt-1.5">
+                  <span>10%</span>
+                  <span>30%</span>
+                  <span>50%</span>
+                </div>
               </div>
+
+              <!-- Tenor & Interest Rate -->
               <div class="grid grid-cols-2 gap-3.5">
                 <div>
-                  <label for="kprTenorSelect" class="block text-[11px] font-semibold tracking-[0.1em] uppercase text-neutral-500 mb-1.5">Tenor</label>
-                  <select id="kprTenorSelect" class="w-full px-3 py-2.5 text-sm font-medium bg-white border border-hairline rounded-[2px]">
-                    <option value="5">5 Tahun</option><option value="10">10 Tahun</option><option value="15" selected>15 Tahun</option><option value="20">20 Tahun</option>
+                  <label for="kprTenorSelect" class="block text-[11px] font-semibold tracking-[0.1em] uppercase text-neutral-500 mb-1.5">
+                    Tenor
+                  </label>
+                  <select
+                    id="kprTenorSelect"
+                    class="w-full px-3 py-2.5 text-sm font-medium bg-white border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+                  >
+                    <option value="5">5 Tahun</option>
+                    <option value="10">10 Tahun</option>
+                    <option value="15" selected>15 Tahun</option>
+                    <option value="20">20 Tahun</option>
                   </select>
                 </div>
                 <div>
-                  <label for="kprRateInput" class="block text-[11px] font-semibold tracking-[0.1em] uppercase text-neutral-500 mb-1.5">Bunga Fix (%/thn)</label>
-                  <input type="number" id="kprRateInput" value="5.5" step="0.25" min="1" max="20" class="w-full px-3 py-2.5 text-sm font-medium bg-white border border-hairline rounded-[2px]" />
+                  <label for="kprRateInput" class="block text-[11px] font-semibold tracking-[0.1em] uppercase text-neutral-500 mb-1.5">
+                    Bunga Fix (%/thn)
+                  </label>
+                  <input
+                    type="number"
+                    id="kprRateInput"
+                    value="5.5"
+                    step="0.25"
+                    min="1"
+                    max="20"
+                    class="w-full px-3 py-2.5 text-sm font-medium bg-white border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
+                  />
                 </div>
               </div>
+
+              <!-- Result Box -->
               <div class="bg-white border border-hairline p-4 rounded-[2px] space-y-3">
                 <div class="flex justify-between items-center text-xs text-neutral-500">
                   <span>Plafon Pinjaman</span>
-                  <span id="kprPrincipalLabel" class="font-semibold text-obsidian whitespace-nowrap">Rp 0</span>
+                  <span id="kprPrincipalLabel" class="font-semibold text-obsidian whitespace-nowrap">Rp 1.160.000.000</span>
                 </div>
                 <div class="pt-3 border-t border-hairline flex items-baseline justify-between gap-2">
                   <span class="text-xs font-semibold uppercase tracking-[0.08em] text-neutral-600">Estimasi / Bulan</span>
                   <div class="text-right whitespace-nowrap">
-                    <span id="kprMonthlyLabel" class="font-serif text-2xl font-semibold text-obsidian">Rp 0</span>
+                    <span id="kprMonthlyLabel" class="font-serif text-2xl font-semibold text-obsidian">Rp 9,48 Jt</span>
                     <span class="text-xs text-neutral-500">/bln</span>
                   </div>
                 </div>
               </div>
-              <a id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 bg-wa hover:bg-[#176635] text-white text-xs font-semibold tracking-[0.14em] uppercase px-5 py-4 rounded-[2px] transition">
+
+              <p class="text-[11px] text-neutral-500 leading-relaxed">
+                *Estimasi perhitungan anuitas bank rekanan. Kami mendampingi proses pemberkasan KPR hingga akad.
+              </p>
+
+              <!-- Primary WhatsApp CTA in Modal -->
+              <a
+                id="modalWaBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2.5 bg-wa hover:bg-[#176635] text-white text-xs font-semibold tracking-[0.14em] uppercase px-5 py-4 rounded-[2px] transition"
+              >
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
                 <span>Jadwalkan Survei via WhatsApp</span>
               </a>
             </div>
           </div>
+
         </div>
       </div>
     </div>
   </div>
 
-  <!-- SCRIPT: FIREBASE AUTH (GOOGLE) + FIRESTORE SYNC -->
+  <!-- Fullscreen Image Lightbox Modal -->
+  <div
+    id="imageLightboxModal"
+    onclick="if(event.target === this) closeImageLightbox()"
+    class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-8 bg-obsidian/95 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <button
+      type="button"
+      onclick="closeImageLightbox()"
+      aria-label="Tutup foto"
+      class="absolute top-5 right-5 w-10 h-10 flex items-center justify-center border border-paper/30 bg-obsidian/70 hover:bg-paper text-paper hover:text-obsidian rounded-[2px] transition"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      id="lightboxPrevBtn"
+      onclick="event.stopPropagation(); navigateGallery(-1)"
+      aria-label="Foto sebelumnya"
+      class="hidden absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 items-center justify-center border border-paper/30 bg-obsidian/70 hover:bg-paper text-paper hover:text-obsidian rounded-[2px] text-2xl transition"
+    >
+      ‹
+    </button>
+    <button
+      type="button"
+      id="lightboxNextBtn"
+      onclick="event.stopPropagation(); navigateGallery(1)"
+      aria-label="Foto berikutnya"
+      class="hidden absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 items-center justify-center border border-paper/30 bg-obsidian/70 hover:bg-paper text-paper hover:text-obsidian rounded-[2px] text-2xl transition"
+    >
+      ›
+    </button>
+    <span
+      id="lightboxCounter"
+      class="hidden absolute bottom-5 left-1/2 -translate-x-1/2 bg-obsidian/80 border border-paper/20 text-paper text-xs font-semibold tracking-[0.16em] uppercase px-3.5 py-1.5 rounded-[2px]"
+    >
+      1 / 1
+    </span>
+    <img
+      id="lightboxImage"
+      src=""
+      alt="Pratinjau Penuh Properti"
+      class="max-w-full max-h-[88vh] object-contain rounded-[2px] shadow-2xl border border-paper/10"
+    />
+  </div>
+
+  <!-- =====================================================================
+       8. STRUCTURED JAVASCRIPT, FIREBASE CLOUD SYNC & LOCAL FALLBACK
+       ===================================================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      deleteDoc,
-      onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // =========================================================================
-    // KONFIGURASI UTAMA (GANTI adminEmail DENGAN ALAMAT GMAIL ADMIN KAMU)
-    // =========================================================================
+    /**
+     * KONFIGURASI UTAMA AGEN, PIN ADMIN, & CLOUD SYNC
+     */
     const AGENT_CONFIG = {
       brandName: "MALANG JUAL RUMAH",
       whatsappNumber: "6281945198651",
-      adminEmail: "bobbywidyanto86@gmail.com",
+      adminPin: "198651",
       secretAdminParam: "mjr-studio",
       defaultDpPercent: 20,
       defaultRateAnnual: 5.5,
       defaultTenorYears: 15,
+      // Opsional: Masukkan URL "Publish to web -> CSV" Google Sheets jika ingin menarik CSV publik
       googleSheetCsvUrl: "",
+      // Konfigurasi Firebase Firestore Real-Time Sync (katalogmlgjualrumah)
       firebaseConfig: {
         apiKey: "AIzaSyAIOxNduo77JjTF0_cv4-QXyHRf_zlh3hI",
         authDomain: "katalogmlgjualrumah.firebaseapp.com",
@@ -652,18 +1188,42 @@
 
     const STORAGE_KEY_PROPERTIES = "mjr_curated_properties_v1";
     const STORAGE_KEY_KPR = "mjr_kpr_defaults_v1";
-    const appId = "malang-jual-rumah";
+    const STORAGE_KEY_HERO = "mjr_hero_config_v1";
+    const STORAGE_KEY_ADMIN_SESSION = "mjr_admin_unlocked_v1";
+
+    const DEFAULT_HERO_DATA = {
+      eyebrow: "Private Portfolio · Malang & Batu",
+      title: "Hunian & Aset Terkurasi di Malang Raya",
+      description: "Dari lebih dari 3.000+ database listing di Kota Malang, Kabupaten Malang, dan Kota Batu, kami menyeleksi ketat hanya 15–30 unit Best Value dengan legalitas terverifikasi dan potensi nilai terbaik.",
+      stat1Val: "3.000+",
+      stat1Lbl: "Database Aktif",
+      stat2Val: "Top 1%",
+      stat2Lbl: "Kurasi Ketat",
+      stat3Val: "100%",
+      stat3Lbl: "Cek Legalitas",
+      image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85",
+      imgLabel: "Featured Collection",
+      imgCaption: "Tidar · Soekarno-Hatta · Araya · Batu"
+    };
+
+    let HERO_DATA = { ...DEFAULT_HERO_DATA };
 
     const DEFAULT_PROPERTIES_DATA = [
       {
         id: "MJR-01",
-        title: "Modern Tropical Residence dengan Panorama Pegunungan",
+        title: "Modern Tropical Residence dengan View Pegunungan Tidar",
         area: "Tidar",
-        location: "Tidar, Kecamatan Sukun · Kota Malang",
-        price: 1650000000,
-        lt: 145, lb: 175, kt: 4, km: 3, legal: "SHM", badge: "EXCLUSIVE", type: "Rumah",
+        location: "Puncak Tidar, Dau · Kota Malang",
+        price: 2650000000,
+        lt: 210,
+        lb: 240,
+        kt: 4,
+        km: 3,
+        legal: "SHM",
+        badge: "EXCLUSIVE",
+        type: "Rumah",
         image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=85",
-        description: "Hunian arsitektural dua lantai di kawasan prestisius Tidar dengan udara sejuk dan lanskap pegunungan."
+        description: "Hunian arsitektural dua lantai di kawasan prestisius Tidar dengan udara sejuk dan lanskap pegunungan. Tata ruang terbuka dengan pencahayaan alami maksimal, keamanan one-gate system 24 jam, serta akses cepat menuju Universitas Ma Chung dan pusat Kota Malang."
       },
       {
         id: "MJR-02",
@@ -671,22 +1231,944 @@
         area: "Soekarno-Hatta",
         location: "Soekarno-Hatta, Lowokwaru · Kota Malang",
         price: 925000000,
-        lt: 96, lb: 115, kt: 3, km: 2, legal: "SHM", badge: "BEST VALUE", type: "Rumah",
+        lt: 96,
+        lb: 115,
+        kt: 3,
+        km: 2,
+        legal: "SHM",
+        badge: "BEST VALUE",
+        type: "Rumah",
         image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85",
-        description: "Berada di koridor paling dinamis Kota Malang, dekat Universitas Brawijaya dan Politeknik Negeri Malang."
+        description: "Berada di koridor paling dinamis Kota Malang, hanya 5 menit menuju Universitas Brawijaya dan Politeknik Negeri Malang. Didesain efisien untuk hunian keluarga modern maupun aset investasi sewa bernilai tinggi dengan akses jalan lebar dua mobil."
+      },
+      {
+        id: "MJR-03",
+        title: "Ruko Komersial 2 Lantai Koridor Bisnis Araya",
+        area: "Araya",
+        location: "Kawasan Araya, Blimbing · Kota Malang",
+        price: 2150000000,
+        lt: 105,
+        lb: 180,
+        kt: 2,
+        km: 2,
+        legal: "SHGB",
+        badge: "SIAP HUNI",
+        type: "Ruko",
+        image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85",
+        description: "Ruang usaha komersial representatif di kawasan mandiri Araya. Memiliki fasad kaca modern, area parkir lapang, dan eksposur lalu lintas tinggi—ideal untuk kantor konsultan, klinik estetika, galeri, maupun flagship retail."
+      },
+      {
+        id: "MJR-04",
+        title: "Villa Modern Berudara Sejuk Dekat Wisata Batu",
+        area: "Batu",
+        location: "Oro-Oro Ombo · Kota Batu",
+        price: 1850000000,
+        lt: 160,
+        lb: 190,
+        kt: 4,
+        km: 3,
+        legal: "SHM",
+        badge: "BEST VALUE",
+        type: "Villa",
+        image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=85",
+        description: "Villa bergaya modern resort dengan teras balkon menghadap pegunungan Panderman. Berlokasi selangkah dari Jatim Park 2 dan Batu Night Spectacular, menjadikannya pilihan ideal sebagai rumah peristirahatan keluarga sekaligus aset boutique homestay."
+      },
+      {
+        id: "MJR-05",
+        title: "Rumah Keluarga Terawat Dekat Akses Tol Madyopuro",
+        area: "Sawojajar",
+        location: "Sawojajar, Kedungkandang · Kota Malang",
+        price: 585000000,
+        lt: 84,
+        lb: 72,
+        kt: 3,
+        km: 1,
+        legal: "SHM",
+        badge: "SIAP HUNI",
+        type: "Rumah",
+        image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=85",
+        description: "Hunian satu lantai siap huni di lingkungan matang Sawojajar. Hanya beberapa menit menuju Gerbang Tol Madyopuro, sekolah unggulan, dan pusat kuliner. Konstruksi kokoh dengan sirkulasi udara silang yang nyaman."
+      },
+      {
+        id: "MJR-06",
+        title: "Tanah Kavling Matang Jalur Poros Malang – Batu",
+        area: "Dau",
+        location: "Jalur Poros Dau · Kabupaten Malang",
+        price: 460000000,
+        lt: 130,
+        lb: 0,
+        kt: 0,
+        km: 0,
+        legal: "SHM",
+        badge: "NEGO",
+        type: "Tanah",
+        image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85",
+        description: "Kavling tanah siap bangun berkontur datar di kawasan berkembang Dau, tepat di koridor penghubung kampus UMM/UIN menuju Kota Batu. Sertifikat Hak Milik sudah pecah per unit, sangat prospektif untuk hunian privat maupun rumah kos eksklusif."
       }
     ];
 
     let PROPERTIES_DATA = [];
-    let fbApp = null;
-    let fbAuth = null;
     let firestoreDb = null;
-    let currentAdminUser = null;
+    let firestoreUser = null;
+    let isCloudSyncActive = false;
     let pendingDeleteId = null;
     let toastTimeout = null;
-    let activeModalProperty = null;
-    let wantsAdminAfterLogin = false;
+    let failedPinAttempts = 0;
+    let pinLockUntil = 0;
 
+    const appId = typeof __app_id !== "undefined" ? __app_id : "malang-jual-rumah";
+
+    /**
+     * =====================================================================
+     * INISIALISASI PENYIMPANAN (FIRESTORE CLOUD + LOCALSTORAGE FALLBACK)
+     * =====================================================================
+     */
+    function loadSavedKprDefaults() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_KPR);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.dp) AGENT_CONFIG.defaultDpPercent = Number(parsed.dp);
+          if (parsed.rate) AGENT_CONFIG.defaultRateAnnual = Number(parsed.rate);
+          if (parsed.tenor) AGENT_CONFIG.defaultTenorYears = Number(parsed.tenor);
+        }
+      } catch (e) {
+        console.warn("Gagal membaca pengaturan KPR lokal:", e);
+      }
+    }
+
+    function loadSavedHeroData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_HERO);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            HERO_DATA = { ...DEFAULT_HERO_DATA, ...parsed };
+          }
+        }
+      } catch (e) {
+        console.warn("Gagal membaca data hero lokal:", e);
+      }
+    }
+
+    function persistLocalHero(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY_HERO, JSON.stringify(data));
+      } catch (e) {
+        console.warn("Gagal menyimpan data hero lokal:", e);
+      }
+    }
+
+    function renderHeroSection() {
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setText("heroEyebrowText", HERO_DATA.eyebrow);
+      setText("heroTitleText", HERO_DATA.title);
+      setText("heroDescText", HERO_DATA.description);
+      setText("heroStat1Val", HERO_DATA.stat1Val);
+      setText("heroStat1Lbl", HERO_DATA.stat1Lbl);
+      setText("heroStat2Val", HERO_DATA.stat2Val);
+      setText("heroStat2Lbl", HERO_DATA.stat2Lbl);
+      setText("heroStat3Val", HERO_DATA.stat3Val);
+      setText("heroStat3Lbl", HERO_DATA.stat3Lbl);
+      setText("heroImgLabelText", HERO_DATA.imgLabel);
+      setText("heroImgCaptionText", HERO_DATA.imgCaption);
+
+      const heroImg = document.getElementById("heroMainImage");
+      if (heroImg && HERO_DATA.image) {
+        heroImg.src = HERO_DATA.image;
+      }
+    }
+
+    function populateHeroInputs() {
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val || "";
+      };
+      setVal("adminHeroEyebrow", HERO_DATA.eyebrow);
+      setVal("adminHeroTitle", HERO_DATA.title);
+      setVal("adminHeroDesc", HERO_DATA.description);
+      setVal("adminHeroStat1Val", HERO_DATA.stat1Val);
+      setVal("adminHeroStat1Lbl", HERO_DATA.stat1Lbl);
+      setVal("adminHeroStat2Val", HERO_DATA.stat2Val);
+      setVal("adminHeroStat2Lbl", HERO_DATA.stat2Lbl);
+      setVal("adminHeroStat3Val", HERO_DATA.stat3Val);
+      setVal("adminHeroStat3Lbl", HERO_DATA.stat3Lbl);
+      setVal("adminHeroImage", HERO_DATA.image);
+      setVal("adminHeroImgLabel", HERO_DATA.imgLabel);
+      setVal("adminHeroImgCaption", HERO_DATA.imgCaption);
+    }
+
+    async function saveHeroSettings() {
+      const getVal = (id) => (document.getElementById(id)?.value || "").trim();
+      HERO_DATA = {
+        eyebrow: getVal("adminHeroEyebrow") || DEFAULT_HERO_DATA.eyebrow,
+        title: getVal("adminHeroTitle") || DEFAULT_HERO_DATA.title,
+        description: getVal("adminHeroDesc") || DEFAULT_HERO_DATA.description,
+        stat1Val: getVal("adminHeroStat1Val") || DEFAULT_HERO_DATA.stat1Val,
+        stat1Lbl: getVal("adminHeroStat1Lbl") || DEFAULT_HERO_DATA.stat1Lbl,
+        stat2Val: getVal("adminHeroStat2Val") || DEFAULT_HERO_DATA.stat2Val,
+        stat2Lbl: getVal("adminHeroStat2Lbl") || DEFAULT_HERO_DATA.stat2Lbl,
+        stat3Val: getVal("adminHeroStat3Val") || DEFAULT_HERO_DATA.stat3Val,
+        stat3Lbl: getVal("adminHeroStat3Lbl") || DEFAULT_HERO_DATA.stat3Lbl,
+        image: getVal("adminHeroImage") || DEFAULT_HERO_DATA.image,
+        imgLabel: getVal("adminHeroImgLabel") || DEFAULT_HERO_DATA.imgLabel,
+        imgCaption: getVal("adminHeroImgCaption") || DEFAULT_HERO_DATA.imgCaption,
+        isSiteHeroConfig: true,
+        updatedAt: Date.now()
+      };
+      persistLocalHero(HERO_DATA);
+      renderHeroSection();
+      if (firestoreDb && firestoreUser) {
+        try {
+          const heroDocRef = doc(firestoreDb, "artifacts", appId, "public", "data", "properties", "site_hero_config");
+          await setDoc(heroDocRef, HERO_DATA);
+        } catch (err) {
+          console.warn("Gagal sinkron hero ke cloud:", err.message);
+        }
+      }
+      showToast("Tampilan halaman depan berhasil diperbarui.");
+    }
+
+    async function resetHeroSettings() {
+      HERO_DATA = { ...DEFAULT_HERO_DATA };
+      populateHeroInputs();
+      await saveHeroSettings();
+    }
+
+    function loadLocalProperties() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PROPERTIES);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn("Gagal membaca data lokal:", e);
+      }
+      return [...DEFAULT_PROPERTIES_DATA];
+    }
+
+    function persistLocalProperties(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY_PROPERTIES, JSON.stringify(list));
+      } catch (e) {
+        console.warn("Gagal menyimpan ke penyimpanan lokal:", e);
+      }
+    }
+
+    async function initCloudOrLocalStorage() {
+      loadSavedKprDefaults();
+      loadSavedHeroData();
+      renderHeroSection();
+      PROPERTIES_DATA = loadLocalProperties();
+      refreshAllViews();
+
+      // Cek apakah konfigurasi Firebase tersedia (dari environment atau AGENT_CONFIG)
+      let activeFirebaseConfig = AGENT_CONFIG.firebaseConfig;
+      if (!activeFirebaseConfig && typeof __firebase_config !== "undefined") {
+        try {
+          activeFirebaseConfig = JSON.parse(__firebase_config);
+        } catch (e) {
+          activeFirebaseConfig = null;
+        }
+      }
+
+      if (activeFirebaseConfig && activeFirebaseConfig.apiKey) {
+        try {
+          const fbApp = initializeApp(activeFirebaseConfig);
+          const fbAuth = getAuth(fbApp);
+          firestoreDb = getFirestore(fbApp);
+
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            const cred = await signInWithCustomToken(fbAuth, __initial_auth_token);
+            firestoreUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(fbAuth);
+            firestoreUser = cred.user;
+          }
+
+          if (firestoreUser) {
+            const publicColRef = collection(firestoreDb, "artifacts", appId, "public", "data", "properties");
+            onSnapshot(
+              publicColRef,
+              (snapshot) => {
+                isCloudSyncActive = true;
+                updateStorageBadge(true);
+
+                if (!snapshot.empty) {
+                  const cloudItems = [];
+                  snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    if (docSnap.id === "site_hero_config" || data.isSiteHeroConfig) {
+                      HERO_DATA = { ...DEFAULT_HERO_DATA, ...data };
+                      persistLocalHero(HERO_DATA);
+                      renderHeroSection();
+                    } else {
+                      cloudItems.push({ id: docSnap.id, ...data });
+                    }
+                  });
+                  // Urutkan terbaru di atas berdasarkan updatedAt/createdAt jika ada
+                  cloudItems.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+                  if (cloudItems.length > 0) {
+                    PROPERTIES_DATA = cloudItems;
+                    persistLocalProperties(PROPERTIES_DATA);
+                  }
+                  refreshAllViews();
+                } else {
+                  // Jika cloud masih kosong, unggah data awal sekali agar langsung siap
+                  PROPERTIES_DATA.forEach((item) => {
+                    savePropertyToCloud(item, true);
+                  });
+                }
+              },
+              (err) => {
+                console.warn("Firestore listener error, beralih ke mode lokal:", err.message);
+                updateStorageBadge(false);
+              }
+            );
+          }
+        } catch (err) {
+          console.warn("Inisialisasi Firebase dilewati, menggunakan mode lokal:", err.message);
+          updateStorageBadge(false);
+        }
+      } else {
+        updateStorageBadge(false);
+        if (AGENT_CONFIG.googleSheetCsvUrl) {
+          loadPropertiesFromGoogleSheets(AGENT_CONFIG.googleSheetCsvUrl);
+        }
+      }
+    }
+
+    async function savePropertyToCloud(propertyObj, silent = false) {
+      if (!firestoreDb || !firestoreUser) return;
+      try {
+        const docRef = doc(firestoreDb, "artifacts", appId, "public", "data", "properties", propertyObj.id);
+        await setDoc(docRef, {
+          ...propertyObj,
+          updatedAt: Date.now()
+        });
+      } catch (err) {
+        if (!silent) console.warn("Gagal sinkron ke cloud:", err.message);
+      }
+    }
+
+    async function deletePropertyFromCloud(propertyId) {
+      if (!firestoreDb || !firestoreUser) return;
+      try {
+        const docRef = doc(firestoreDb, "artifacts", appId, "public", "data", "properties", propertyId);
+        await deleteDoc(docRef);
+      } catch (err) {
+        console.warn("Gagal menghapus dari cloud:", err.message);
+      }
+    }
+
+    function updateStorageBadge(isCloud) {
+      const badge = document.getElementById("storageSyncBadge");
+      if (!badge) return;
+      if (isCloud) {
+        badge.textContent = "Cloud Sync: Terhubung (Real-Time)";
+        badge.className = "px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-[2px]";
+      } else {
+        badge.textContent = "Mode Penyimpanan: Lokal Browser + CSV";
+        badge.className = "px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase bg-paper border border-hairline text-neutral-600 rounded-[2px]";
+      }
+    }
+
+    function refreshAllViews() {
+      syncAreaFilterOptions();
+      applyFilters();
+      renderAdminPropertyList();
+    }
+
+    function syncAreaFilterOptions() {
+      const filterAreaEl = document.getElementById("filterArea");
+      if (!filterAreaEl) return;
+      const currentVal = filterAreaEl.value;
+      const baseAreas = ["Tidar", "Soekarno-Hatta", "Klojen", "Araya", "Sawojajar", "Batu", "Dau"];
+      const dynamicAreas = PROPERTIES_DATA.map((p) => p.area).filter(Boolean);
+      const uniqueAreas = Array.from(new Set([...baseAreas, ...dynamicAreas]));
+
+      filterAreaEl.innerHTML =
+        `<option value="ALL">Semua Area</option>` +
+        uniqueAreas.map((a) => `<option value="${a}">${a}</option>`).join("");
+
+      if (uniqueAreas.includes(currentVal) || currentVal === "ALL") {
+        filterAreaEl.value = currentVal;
+      }
+    }
+
+    /**
+     * =====================================================================
+     * FUNGSI SINKRONISASI GOOGLE SHEETS CSV PUBLIK (OPSIONAL)
+     * =====================================================================
+     */
+    async function loadPropertiesFromGoogleSheets(csvUrl) {
+      if (!csvUrl) return;
+      try {
+        const response = await fetch(csvUrl);
+        if (!response.ok) throw new Error("Gagal memuat CSV Google Sheets");
+        const csvText = await response.text();
+        const parsed = parseCsvToProperties(csvText);
+        if (parsed.length > 0) {
+          PROPERTIES_DATA = parsed;
+          persistLocalProperties(PROPERTIES_DATA);
+          refreshAllViews();
+        }
+      } catch (err) {
+        console.warn("Menggunakan data lokal cadangan:", err.message);
+      }
+    }
+
+    function parseCsvToProperties(csvText) {
+      const lines = csvText.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const headers = lines[0].split(",").map((h) => h.trim().toLowerCase());
+
+      return lines.slice(1).map((line, index) => {
+        // Split CSV aman terhadap tanda kutip
+        const values = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || line.split(",");
+        const clean = values.map((v) => v.replace(/^"|"$/g, "").trim());
+        const row = {};
+        headers.forEach((key, i) => {
+          row[key] = clean[i] || "";
+        });
+
+        return {
+          id: row.id || `MJR-${index + 1}`,
+          title: row.title || "Properti Terkurasi Malang",
+          area: row.area || "Malang",
+          location: row.location || row.area || "Malang Raya",
+          price: Number(String(row.price).replace(/[^0-9]/g, "")) || 0,
+          lt: Number(row.lt) || 0,
+          lb: Number(row.lb) || 0,
+          kt: Number(row.kt) || 0,
+          km: Number(row.km) || 0,
+          legal: row.legal || "SHM",
+          badge: row.badge || "BEST VALUE",
+          type: row.type || "Rumah",
+          image: row.image || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
+          description: row.description || "Properti terkurasi di lokasi strategis Malang Raya."
+        };
+      }).filter((item) => item.price > 0);
+    }
+
+    /**
+     * =====================================================================
+     * FORMATTER & KALKULATOR ANUITAS KPR
+     * =====================================================================
+     */
+    function formatRupiahShort(amount) {
+      if (amount >= 1000000000) {
+        const milyar = amount / 1000000000;
+        const formatted = Number.isInteger(milyar)
+          ? milyar.toString()
+          : milyar.toFixed(2).replace(/\.?0+$/, "").replace(".", ",");
+        return `Rp ${formatted} Miliar`;
+      }
+      if (amount >= 1000000) {
+        const juta = amount / 1000000;
+        const formatted = Number.isInteger(juta)
+          ? juta.toString()
+          : juta.toFixed(1).replace(/\.0$/, "").replace(".", ",");
+        return `Rp ${formatted} Juta`;
+      }
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(amount);
+    }
+
+    function formatInstallmentShort(amount) {
+      const juta = amount / 1000000;
+      const formatted = juta.toFixed(1).replace(/\.0$/, "").replace(".", ",");
+      return `Rp ${formatted} Jt`;
+    }
+
+    function formatRupiahFull(amount) {
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(Math.round(amount));
+    }
+
+    function calculateMonthlyKPR(price, dpPercent = 20, annualRate = 5.5, tenorYears = 15) {
+      const dpAmount = price * (dpPercent / 100);
+      const principal = price - dpAmount;
+      const monthlyRate = (annualRate / 100) / 12;
+      const totalMonths = tenorYears * 12;
+
+      if (monthlyRate === 0) {
+        return { dpAmount, principal, monthlyPayment: principal / totalMonths };
+      }
+
+      const factor = Math.pow(1 + monthlyRate, totalMonths);
+      const monthlyPayment = (principal * monthlyRate * factor) / (factor - 1);
+      return { dpAmount, principal, monthlyPayment };
+    }
+
+    function buildWhatsAppLink(message) {
+      return `https://wa.me/${AGENT_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    /**
+     * =====================================================================
+     * RENDERING GRID KOLEKSI EDITORIAL (2 KOLOM BESAR)
+     * =====================================================================
+     */
+    const propertyGrid = document.getElementById("propertyGrid");
+    const emptyState = document.getElementById("emptyState");
+    const resultCount = document.getElementById("resultCount");
+
+    function renderProperties(list) {
+      resultCount.textContent = list.length;
+
+      if (list.length === 0) {
+        propertyGrid.innerHTML = "";
+        propertyGrid.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      propertyGrid.classList.remove("hidden");
+      emptyState.classList.add("hidden");
+
+      propertyGrid.innerHTML = list.map((item) => {
+        const defaultKpr = calculateMonthlyKPR(
+          item.price,
+          AGENT_CONFIG.defaultDpPercent,
+          AGENT_CONFIG.defaultRateAnnual,
+          AGENT_CONFIG.defaultTenorYears
+        );
+
+        const waMessage =
+          `Halo Malang Jual Rumah, saya tertarik dengan properti terkurasi berikut:\n` +
+          `*${item.title}*\n` +
+          `Area: ${item.location}\n` +
+          `Harga: ${formatRupiahShort(item.price)}\n\n` +
+          `Mohon informasi ketersediaan dan jadwal surveinya.`;
+
+        const waUrl = buildWhatsAppLink(waMessage);
+
+        // Metrik spesifikasi dipisah garis vertikal tipis
+        const specParts = [
+          `LT ${item.lt} m²`,
+          ...(item.lb > 0 ? [`LB ${item.lb} m²`] : []),
+          ...(item.kt > 0 ? [`${item.kt} KT`] : []),
+          ...(item.km > 0 ? [`${item.km} KM`] : []),
+          item.legal
+        ];
+
+        const specsHtml = specParts
+          .map((part, idx) => `
+            <span class="${idx > 0 ? "pl-3 border-l border-hairline" : ""}">${part}</span>
+          `)
+          .join("");
+
+        return `
+          <article class="group bg-white border border-hairline rounded-[2px] overflow-hidden flex flex-col justify-between transition-shadow duration-300 hover:shadow-xl">
+            <div>
+              <!-- Cinematic 16:10 Image -->
+              <div onclick="openPropertyModal('${item.id}')" class="relative aspect-[16/10] bg-neutral-100 overflow-hidden cursor-pointer">
+                <img
+                  src="${item.image}"
+                  alt="${item.title}"
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  onerror="this.src='https://placehold.co/1000x625/111111/FAF9F6?text=MALANG+JUAL+RUMAH'"
+                />
+                <!-- Minimalist Status Badge -->
+                <span class="absolute top-4 left-4 bg-obsidian/90 text-paper text-[10px] font-semibold tracking-[0.18em] uppercase px-3 py-1.5 rounded-[2px]">
+                  ${item.badge}
+                </span>
+                <span class="absolute top-4 right-4 bg-white/90 text-obsidian text-[10px] font-semibold tracking-[0.14em] uppercase px-2.5 py-1 rounded-[2px]">
+                  ${item.type}
+                </span>
+              </div>
+
+              <!-- Editorial Content -->
+              <div class="p-6 sm:p-7 space-y-4">
+                <!-- Price & Monthly Installment Tag (Single-line non-wrapping price) -->
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <span class="font-serif text-2xl sm:text-[28px] font-semibold text-obsidian tracking-[-0.01em] whitespace-nowrap">
+                    ${formatRupiahShort(item.price)}
+                  </span>
+                  ${item.type !== "Tanah" ? `
+                    <span class="text-xs font-medium text-neutral-500 bg-paper border border-hairline px-2.5 py-1 rounded-[2px] whitespace-nowrap">
+                      Est. ${formatInstallmentShort(defaultKpr.monthlyPayment)}/bln
+                    </span>
+                  ` : `
+                    <span class="text-xs font-medium text-neutral-500 bg-paper border border-hairline px-2.5 py-1 rounded-[2px] whitespace-nowrap">
+                      Kavling Siap Bangun
+                    </span>
+                  `}
+                </div>
+
+                <!-- Title & Location -->
+                <div>
+                  <h3
+                    onclick="openPropertyModal('${item.id}')"
+                    class="font-serif text-lg sm:text-xl font-semibold text-obsidian group-hover:text-champagne transition cursor-pointer leading-snug"
+                  >
+                    ${item.title}
+                  </h3>
+                  <p class="mt-1.5 text-xs tracking-[0.06em] text-neutral-500">
+                    ${item.location}
+                  </p>
+                </div>
+
+                <!-- Vertical-divider Specs -->
+                <div class="pt-4 border-t border-hairline flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-neutral-700">
+                  ${specsHtml}
+                </div>
+              </div>
+            </div>
+
+            <!-- Minimalist Dual Action Buttons -->
+            <div class="px-6 sm:px-7 pb-6 sm:pb-7 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button
+                type="button"
+                onclick="openPropertyModal('${item.id}')"
+                class="w-full py-3 px-4 border border-obsidian bg-white hover:bg-obsidian text-obsidian hover:text-white text-[11px] font-semibold tracking-[0.14em] uppercase rounded-[2px] transition text-center"
+              >
+                Lihat Detail &amp; KPR
+              </button>
+              <a
+                href="${waUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-3 px-4 bg-wa hover:bg-[#176635] text-white text-[11px] font-semibold tracking-[0.14em] uppercase rounded-[2px] transition inline-flex items-center justify-center gap-2"
+              >
+                <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span>Tanya Unit (WA)</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /**
+     * =====================================================================
+     * REAL-TIME FILTERING
+     * =====================================================================
+     */
+    const filterArea = document.getElementById("filterArea");
+    const filterType = document.getElementById("filterType");
+    const filterPrice = document.getElementById("filterPrice");
+    const filterInstallment = document.getElementById("filterInstallment");
+    const resetFilterBtn = document.getElementById("resetFilterBtn");
+
+    function applyFilters() {
+      const selectedArea = filterArea.value;
+      const selectedType = filterType.value;
+      const selectedPrice = filterPrice.value;
+      const selectedInstallment = filterInstallment.value;
+
+      const filtered = PROPERTIES_DATA.filter((item) => {
+        // 1. Area match
+        if (selectedArea !== "ALL") {
+          const areaMatch =
+            item.area.toLowerCase().includes(selectedArea.toLowerCase()) ||
+            item.location.toLowerCase().includes(selectedArea.toLowerCase());
+          if (!areaMatch) return false;
+        }
+
+        // 2. Type match
+        if (selectedType !== "ALL" && item.type !== selectedType) {
+          return false;
+        }
+
+        // 3. Price range match
+        if (selectedPrice !== "ALL") {
+          if (selectedPrice === "UNDER_600" && item.price >= 600000000) return false;
+          if (selectedPrice === "600_1200" && (item.price < 600000000 || item.price > 1200000000)) return false;
+          if (selectedPrice === "1200_2500" && (item.price <= 1200000000 || item.price > 2500000000)) return false;
+          if (selectedPrice === "OVER_2500" && item.price <= 2500000000) return false;
+        }
+
+        // 4. Monthly installment match (< 5 Jt/bln, < 10 Jt/bln)
+        if (selectedInstallment !== "ALL") {
+          const { monthlyPayment } = calculateMonthlyKPR(
+            item.price,
+            AGENT_CONFIG.defaultDpPercent,
+            AGENT_CONFIG.defaultRateAnnual,
+            AGENT_CONFIG.defaultTenorYears
+          );
+          if (selectedInstallment === "UNDER_5" && monthlyPayment >= 5000000) return false;
+          if (selectedInstallment === "UNDER_10" && monthlyPayment >= 10000000) return false;
+        }
+
+        return true;
+      });
+
+      renderProperties(filtered);
+    }
+
+    function resetAllFilters() {
+      filterArea.value = "ALL";
+      filterType.value = "ALL";
+      filterPrice.value = "ALL";
+      filterInstallment.value = "ALL";
+      applyFilters();
+    }
+
+    filterArea.addEventListener("change", applyFilters);
+    filterType.addEventListener("change", applyFilters);
+    filterPrice.addEventListener("change", applyFilters);
+    filterInstallment.addEventListener("change", applyFilters);
+    resetFilterBtn.addEventListener("click", resetAllFilters);
+
+    /**
+     * =====================================================================
+     * MODAL DETAIL & INTERACTIVE KPR SIMULATOR
+     * =====================================================================
+     */
+    const detailModal = document.getElementById("detailModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const kprDpSlider = document.getElementById("kprDpSlider");
+    const kprTenorSelect = document.getElementById("kprTenorSelect");
+    const kprRateInput = document.getElementById("kprRateInput");
+    const modalWaBtn = document.getElementById("modalWaBtn");
+
+    let activeModalProperty = null;
+    let activeGalleryImages = [];
+    let activeGalleryIndex = 0;
+
+    function getPropertyImages(prop) {
+      if (Array.isArray(prop?.images) && prop.images.length > 0) {
+        return prop.images.filter(Boolean);
+      }
+      if (prop?.image) {
+        return [prop.image];
+      }
+      return ["https://placehold.co/900x560/111111/FAF9F6?text=MALANG+JUAL+RUMAH"];
+    }
+
+    function renderGalleryState() {
+      const total = activeGalleryImages.length;
+      const currentSrc = activeGalleryImages[activeGalleryIndex] || "";
+
+      const modalImage = document.getElementById("modalImage");
+      if (modalImage) modalImage.src = currentSrc;
+
+      const lightboxImg = document.getElementById("lightboxImage");
+      if (lightboxImg) lightboxImg.src = currentSrc;
+
+      const hasMultiple = total > 1;
+      const modalPrev = document.getElementById("modalPrevImgBtn");
+      const modalNext = document.getElementById("modalNextImgBtn");
+      const modalCounter = document.getElementById("modalImageCounter");
+      const thumbsWrap = document.getElementById("modalThumbnails");
+
+      const lbPrev = document.getElementById("lightboxPrevBtn");
+      const lbNext = document.getElementById("lightboxNextBtn");
+      const lbCounter = document.getElementById("lightboxCounter");
+
+      [modalPrev, modalNext, lbPrev, lbNext].forEach((btn) => {
+        if (!btn) return;
+        btn.classList.toggle("hidden", !hasMultiple);
+        btn.classList.toggle("flex", hasMultiple);
+      });
+
+      if (modalCounter) {
+        modalCounter.textContent = `${activeGalleryIndex + 1} / ${total}`;
+        modalCounter.classList.toggle("hidden", !hasMultiple);
+      }
+      if (lbCounter) {
+        lbCounter.textContent = `${activeGalleryIndex + 1} / ${total}`;
+        lbCounter.classList.toggle("hidden", !hasMultiple);
+      }
+
+      if (thumbsWrap) {
+        if (hasMultiple) {
+          thumbsWrap.classList.remove("hidden");
+          thumbsWrap.innerHTML = activeGalleryImages
+            .map((url, idx) => `
+              <button
+                type="button"
+                onclick="selectGalleryImage(${idx})"
+                class="w-20 h-14 shrink-0 overflow-hidden rounded-[2px] border-2 transition ${
+                  idx === activeGalleryIndex ? "border-obsidian opacity-100" : "border-transparent opacity-60 hover:opacity-100"
+                }"
+              >
+                <img
+                  src="${url}"
+                  alt="Foto ${idx + 1}"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://placehold.co/200x140/111111/FAF9F6?text=MJR'"
+                />
+              </button>
+            `)
+            .join("");
+        } else {
+          thumbsWrap.classList.add("hidden");
+          thumbsWrap.innerHTML = "";
+        }
+      }
+    }
+
+    function navigateGallery(direction) {
+      if (activeGalleryImages.length <= 1) return;
+      activeGalleryIndex = (activeGalleryIndex + direction + activeGalleryImages.length) % activeGalleryImages.length;
+      renderGalleryState();
+    }
+
+    function selectGalleryImage(index) {
+      if (index < 0 || index >= activeGalleryImages.length) return;
+      activeGalleryIndex = index;
+      renderGalleryState();
+    }
+
+    function openPropertyModal(propertyId) {
+      const prop = PROPERTIES_DATA.find((p) => p.id === propertyId);
+      if (!prop) return;
+
+      activeModalProperty = prop;
+      activeGalleryImages = getPropertyImages(prop);
+      activeGalleryIndex = 0;
+
+      document.getElementById("modalBadge").textContent = prop.badge;
+      document.getElementById("modalTypeBadge").textContent = prop.type;
+      document.getElementById("modalLocation").textContent = prop.location;
+      document.getElementById("modalTitle").textContent = prop.title;
+      document.getElementById("modalPrice").textContent = formatRupiahShort(prop.price);
+      document.getElementById("modalDescription").textContent = prop.description;
+
+      const modalImage = document.getElementById("modalImage");
+      modalImage.alt = prop.title;
+      renderGalleryState();
+
+      // Specs row
+      const specItems = [
+        { label: "Luas Tanah", value: `${prop.lt} m²` },
+        ...(prop.lb > 0 ? [{ label: "Luas Bangunan", value: `${prop.lb} m²` }] : []),
+        ...(prop.kt > 0 ? [{ label: "Kamar Tidur", value: `${prop.kt} KT` }] : []),
+        ...(prop.km > 0 ? [{ label: "Kamar Mandi", value: `${prop.km} KM` }] : []),
+        { label: "Sertifikat", value: prop.legal }
+      ];
+
+      document.getElementById("modalSpecsGrid").innerHTML = specItems.map((s) => `
+        <div>
+          <span class="block text-[10px] font-semibold tracking-[0.14em] uppercase text-neutral-400">${s.label}</span>
+          <span class="block font-serif text-base font-semibold text-obsidian mt-1">${s.value}</span>
+        </div>
+      `).join("");
+
+      const kprLandNote = document.getElementById("kprLandNote");
+      if (prop.type === "Tanah") {
+        kprLandNote.classList.remove("hidden");
+        kprTenorSelect.value = "5";
+      } else {
+        kprLandNote.classList.add("hidden");
+        kprTenorSelect.value = String(AGENT_CONFIG.defaultTenorYears);
+      }
+
+      kprDpSlider.value = String(AGENT_CONFIG.defaultDpPercent);
+      kprRateInput.value = AGENT_CONFIG.defaultRateAnnual.toFixed(1);
+
+      updateModalKprCalculation();
+
+      detailModal.classList.remove("hidden");
+      detailModal.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closePropertyModal() {
+      detailModal.classList.add("hidden");
+      detailModal.classList.remove("flex");
+      document.body.classList.remove("overflow-hidden");
+      activeModalProperty = null;
+    }
+
+    function openImageLightbox() {
+      const src = document.getElementById("modalImage")?.src;
+      if (!src) return;
+      const lightbox = document.getElementById("imageLightboxModal");
+      const lightboxImg = document.getElementById("lightboxImage");
+      lightboxImg.src = src;
+      lightbox.classList.remove("hidden");
+      lightbox.classList.add("flex");
+    }
+
+    function closeImageLightbox() {
+      const lightbox = document.getElementById("imageLightboxModal");
+      lightbox.classList.add("hidden");
+      lightbox.classList.remove("flex");
+    }
+
+    function updateModalKprCalculation() {
+      if (!activeModalProperty) return;
+
+      const dpPercent = parseFloat(kprDpSlider.value) || 20;
+      const tenorYears = parseInt(kprTenorSelect.value, 10) || 15;
+      const annualRate = Math.max(0, parseFloat(kprRateInput.value) || 0);
+
+      const { dpAmount, principal, monthlyPayment } = calculateMonthlyKPR(
+        activeModalProperty.price,
+        dpPercent,
+        annualRate,
+        tenorYears
+      );
+
+      document.getElementById("kprDpPercentLabel").textContent = dpPercent;
+      document.getElementById("kprDpAmountLabel").textContent = formatRupiahShort(dpAmount);
+      document.getElementById("kprPrincipalLabel").textContent = formatRupiahFull(principal);
+      document.getElementById("kprMonthlyLabel").textContent = formatInstallmentShort(monthlyPayment);
+
+      const waSurveyMessage =
+        `Halo Malang Jual Rumah, saya ingin menjadwalkan survei untuk unit:\n` +
+        `*${activeModalProperty.title}*\n` +
+        `Lokasi: ${activeModalProperty.location}\n` +
+        `Harga: ${formatRupiahShort(activeModalProperty.price)}\n\n` +
+        `*Rincian Simulasi KPR:*\n` +
+        `- Uang Muka (DP ${dpPercent}%): ${formatRupiahShort(dpAmount)}\n` +
+        `- Tenor: ${tenorYears} Tahun (Bunga ${annualRate}%)\n` +
+        `- Estimasi Cicilan: ${formatInstallmentShort(monthlyPayment)}/bln\n\n` +
+        `Mohon info jadwal survei terdekat yang tersedia.`;
+
+      modalWaBtn.href = buildWhatsAppLink(waSurveyMessage);
+    }
+
+    kprDpSlider.addEventListener("input", updateModalKprCalculation);
+    kprTenorSelect.addEventListener("change", updateModalKprCalculation);
+    kprRateInput.addEventListener("input", updateModalKprCalculation);
+
+    closeModalBtn.addEventListener("click", closePropertyModal);
+    detailModal.addEventListener("click", (e) => {
+      if (e.target === detailModal) closePropertyModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const lightbox = document.getElementById("imageLightboxModal");
+        if (lightbox && !lightbox.classList.contains("hidden")) {
+          closeImageLightbox();
+        } else if (!detailModal.classList.contains("hidden")) {
+          closePropertyModal();
+        }
+      } else if (e.key === "ArrowRight" && !detailModal.classList.contains("hidden")) {
+        navigateGallery(1);
+      } else if (e.key === "ArrowLeft" && !detailModal.classList.contains("hidden")) {
+        navigateGallery(-1);
+      }
+    });
+
+    // Inisialisasi tampilan awal & cek apakah URL Google Sheets sudah diisi
+    initCloudOrLocalStorage();
+
+    /**
+     * =====================================================================
+     * ADMIN PANEL CONTROLLER (PIN LOCK, CRUD, THOUSAND SEPARATOR, CSV)
+     * =====================================================================
+     */
     function showToast(message) {
       const toast = document.getElementById("toastBanner");
       const toastMsg = document.getElementById("toastMessage");
@@ -701,135 +2183,8 @@
       }, 3200);
     }
 
-    function loadSavedKprDefaults() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_KPR);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed.dp) AGENT_CONFIG.defaultDpPercent = Number(parsed.dp);
-          if (parsed.rate) AGENT_CONFIG.defaultRateAnnual = Number(parsed.rate);
-          if (parsed.tenor) AGENT_CONFIG.defaultTenorYears = Number(parsed.tenor);
-        }
-      } catch (e) {}
-    }
-
-    function loadLocalProperties() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY_PROPERTIES);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {}
-      return [...DEFAULT_PROPERTIES_DATA];
-    }
-
-    function persistLocalProperties(list) {
-      try { localStorage.setItem(STORAGE_KEY_PROPERTIES, JSON.stringify(list)); } catch (e) {}
-    }
-
-    function isAuthorizedAdmin(user) {
-      if (!user || !user.email) return false;
-      return user.email.toLowerCase() === AGENT_CONFIG.adminEmail.toLowerCase();
-    }
-
-    async function initFirebase() {
-      loadSavedKprDefaults();
-      PROPERTIES_DATA = loadLocalProperties();
-      refreshAllViews();
-
-      fbApp = initializeApp(AGENT_CONFIG.firebaseConfig);
-      fbAuth = getAuth(fbApp);
-      firestoreDb = getFirestore(fbApp);
-
-      // Listen publik ke katalog
-      const publicColRef = collection(firestoreDb, "artifacts", appId, "public", "data", "properties");
-      onSnapshot(publicColRef, (snapshot) => {
-        updateStorageBadge(true);
-        if (!snapshot.empty) {
-          const cloudItems = [];
-          snapshot.forEach((docSnap) => cloudItems.push({ id: docSnap.id, ...docSnap.data() }));
-          cloudItems.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-          PROPERTIES_DATA = cloudItems;
-          persistLocalProperties(PROPERTIES_DATA);
-          refreshAllViews();
-        }
-      }, () => updateStorageBadge(false));
-
-      // Listen status login Google Admin
-      onAuthStateChanged(fbAuth, async (user) => {
-        const emailBadge = document.getElementById("adminUserEmailBadge");
-        if (user && isAuthorizedAdmin(user)) {
-          currentAdminUser = user;
-          if (emailBadge) emailBadge.textContent = `Admin: ${user.email}`;
-          closeAuthModal();
-          if (wantsAdminAfterLogin) {
-            wantsAdminAfterLogin = false;
-            switchViewMode("admin");
-          }
-        } else {
-          if (user && !isAuthorizedAdmin(user)) {
-            await signOut(fbAuth);
-            showAuthError(`Akun ${user.email} tidak terdaftar sebagai admin.`);
-          }
-          currentAdminUser = null;
-          if (emailBadge) emailBadge.textContent = "";
-          if (!document.getElementById("adminDashboardView").classList.contains("hidden")) {
-            switchViewMode("public");
-          }
-        }
-      });
-    }
-
-    function showAuthError(msg) {
-      const el = document.getElementById("adminAuthError");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove("hidden");
-    }
-
-    function requestAdminAccess() {
-      wantsAdminAfterLogin = true;
-      if (currentAdminUser && isAuthorizedAdmin(currentAdminUser)) {
-        switchViewMode("admin");
-        return;
-      }
-      const errEl = document.getElementById("adminAuthError");
-      errEl.classList.add("hidden");
-      const modal = document.getElementById("adminAuthModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeAuthModal() {
-      const modal = document.getElementById("adminAuthModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    document.getElementById("btnGoogleLogin")?.addEventListener("click", async () => {
-      if (!fbAuth) return;
-      document.getElementById("adminAuthError").classList.add("hidden");
-      const provider = new GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: "select_account" });
-      try {
-        const result = await signInWithPopup(fbAuth, provider);
-        if (!isAuthorizedAdmin(result.user)) {
-          await signOut(fbAuth);
-          showAuthError("Akses ditolak: email Google ini bukan admin.");
-          return;
-        }
-        showToast("Login Google admin berhasil.");
-      } catch (err) {
-        showAuthError("Login dibatalkan atau gagal: " + (err.message || "cek Authorized domains."));
-      }
-    });
-
-    async function lockAdminSession() {
-      wantsAdminAfterLogin = false;
-      if (fbAuth) await signOut(fbAuth);
-      switchViewMode("public");
-      showToast("Logout Google berhasil.");
+    function isAdminUnlocked() {
+      return sessionStorage.getItem(STORAGE_KEY_ADMIN_SESSION) === "true";
     }
 
     function switchViewMode(mode) {
@@ -839,16 +2194,13 @@
       const backBtn = document.getElementById("backToCatalogBtn");
 
       if (mode === "admin") {
-        if (!currentAdminUser || !isAuthorizedAdmin(currentAdminUser)) {
-          requestAdminAccess();
-          return;
-        }
         publicView.classList.add("hidden");
         adminView.classList.remove("hidden");
         publicNav.classList.add("md:hidden");
         backBtn.classList.remove("hidden");
         backBtn.classList.add("inline-flex");
         populateGlobalKprInputs();
+        populateHeroInputs();
         renderAdminPropertyList();
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
@@ -857,257 +2209,244 @@
         publicNav.classList.remove("md:hidden");
         backBtn.classList.add("hidden");
         backBtn.classList.remove("inline-flex");
+        if (window.location.search.includes("akses=") || window.location.hash === "#admin") {
+          history.replaceState(null, "", window.location.pathname);
+        }
         applyFilters();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }
 
-    function updateStorageBadge(isCloud) {
-      const badge = document.getElementById("storageSyncBadge");
-      if (!badge) return;
-      badge.textContent = isCloud ? "Cloud Sync: Firestore Real-Time" : "Mode Penyimpanan: Lokal Browser";
-    }
-
-    async function savePropertyToCloud(propertyObj) {
-      if (!firestoreDb || !currentAdminUser) return;
-      const docRef = doc(firestoreDb, "artifacts", appId, "public", "data", "properties", propertyObj.id);
-      await setDoc(docRef, { ...propertyObj, updatedAt: Date.now() });
-    }
-
-    async function deletePropertyFromCloud(propertyId) {
-      if (!firestoreDb || !currentAdminUser) return;
-      const docRef = doc(firestoreDb, "artifacts", appId, "public", "data", "properties", propertyId);
-      await deleteDoc(docRef);
-    }
-
-    function formatRupiahShort(amount) {
-      if (amount >= 1000000000) return `Rp ${(amount / 1000000000).toFixed(2).replace(/\.?0+$/, "").replace(".", ",")} Miliar`;
-      if (amount >= 1000000) return `Rp ${(amount / 1000000).toFixed(1).replace(/\.0$/, "").replace(".", ",")} Juta`;
-      return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(amount);
-    }
-
-    function formatInstallmentShort(amount) {
-      return `Rp ${(amount / 1000000).toFixed(1).replace(/\.0$/, "").replace(".", ",")} Jt`;
-    }
-
-    function formatRupiahFull(amount) {
-      return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Math.round(amount));
-    }
-
-    function calculateMonthlyKPR(price, dpPercent = 20, annualRate = 5.5, tenorYears = 15) {
-      const dpAmount = price * (dpPercent / 100);
-      const principal = price - dpAmount;
-      const monthlyRate = (annualRate / 100) / 12;
-      const totalMonths = tenorYears * 12;
-      const factor = Math.pow(1 + monthlyRate, totalMonths);
-      return { dpAmount, principal, monthlyPayment: (principal * monthlyRate * factor) / (factor - 1) };
-    }
-
-    function buildWhatsAppLink(message) {
-      return `https://wa.me/${AGENT_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-    }
-
-    function refreshAllViews() {
-      syncAreaFilterOptions();
-      applyFilters();
-      renderAdminPropertyList();
-    }
-
-    function syncAreaFilterOptions() {
-      const el = document.getElementById("filterArea");
-      if (!el) return;
-      const currentVal = el.value;
-      const areas = Array.from(new Set(["Tidar", "Soekarno-Hatta", "Klojen", "Araya", "Sawojajar", "Batu", "Dau", ...PROPERTIES_DATA.map((p) => p.area).filter(Boolean)]));
-      el.innerHTML = `<option value="ALL">Semua Area</option>` + areas.map((a) => `<option value="${a}">${a}</option>`).join("");
-      el.value = areas.includes(currentVal) || currentVal === "ALL" ? currentVal : "ALL";
-    }
-
-    function renderProperties(list) {
-      const grid = document.getElementById("propertyGrid");
-      const empty = document.getElementById("emptyState");
-      document.getElementById("resultCount").textContent = list.length;
-
-      if (!list.length) {
-        grid.innerHTML = "";
-        grid.classList.add("hidden");
-        empty.classList.remove("hidden");
+    function requestAdminAccess() {
+      if (isAdminUnlocked()) {
+        switchViewMode("admin");
         return;
       }
-      grid.classList.remove("hidden");
-      empty.classList.add("hidden");
-
-      grid.innerHTML = list.map((item) => {
-        const kpr = calculateMonthlyKPR(item.price, AGENT_CONFIG.defaultDpPercent, AGENT_CONFIG.defaultRateAnnual, AGENT_CONFIG.defaultTenorYears);
-        const specs = [`LT ${item.lt} m²`, ...(item.lb > 0 ? [`LB ${item.lb} m²`] : []), ...(item.kt > 0 ? [`${item.kt} KT`] : []), ...(item.km > 0 ? [`${item.km} KM`] : []), item.legal];
-        return `
-          <article class="group bg-white border border-hairline rounded-[2px] overflow-hidden flex flex-col justify-between hover:shadow-xl transition">
-            <div>
-              <div onclick="openPropertyModal('${item.id}')" class="relative aspect-[16/10] bg-neutral-100 overflow-hidden cursor-pointer">
-                <img src="${item.image}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" onerror="this.src='https://placehold.co/1000x625/111111/FAF9F6?text=MALANG+JUAL+RUMAH'" />
-                <span class="absolute top-4 left-4 bg-obsidian/90 text-paper text-[10px] font-semibold tracking-[0.18em] uppercase px-3 py-1.5 rounded-[2px]">${item.badge}</span>
-                <span class="absolute top-4 right-4 bg-white/90 text-obsidian text-[10px] font-semibold tracking-[0.14em] uppercase px-2.5 py-1 rounded-[2px]">${item.type}</span>
-              </div>
-              <div class="p-6 sm:p-7 space-y-4">
-                <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <span class="font-serif text-2xl font-semibold text-obsidian whitespace-nowrap">${formatRupiahShort(item.price)}</span>
-                  <span class="text-xs font-medium text-neutral-500 bg-paper border border-hairline px-2.5 py-1 rounded-[2px] whitespace-nowrap">
-                    ${item.type !== "Tanah" ? `Est. ${formatInstallmentShort(kpr.monthlyPayment)}/bln` : "Kavling Siap Bangun"}
-                  </span>
-                </div>
-                <div>
-                  <h3 onclick="openPropertyModal('${item.id}')" class="font-serif text-lg sm:text-xl font-semibold text-obsidian group-hover:text-champagne transition cursor-pointer">${item.title}</h3>
-                  <p class="mt-1.5 text-xs text-neutral-500">${item.location}</p>
-                </div>
-                <div class="pt-4 border-t border-hairline flex flex-wrap gap-x-3 gap-y-1.5 text-xs font-medium text-neutral-700">
-                  ${specs.map((s, i) => `<span class="${i > 0 ? "pl-3 border-l border-hairline" : ""}">${s}</span>`).join("")}
-                </div>
-              </div>
-            </div>
-            <div class="px-6 sm:px-7 pb-6 sm:pb-7 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" onclick="openPropertyModal('${item.id}')" class="w-full py-3 px-4 border border-obsidian bg-white hover:bg-obsidian text-obsidian hover:text-white text-[11px] font-semibold tracking-[0.14em] uppercase rounded-[2px] transition">Lihat Detail &amp; KPR</button>
-              <a href="${buildWhatsAppLink(`Halo Malang Jual Rumah, saya tertarik dengan *${item.title}* (${formatRupiahShort(item.price)}).`)}" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 bg-wa hover:bg-[#176635] text-white text-[11px] font-semibold tracking-[0.14em] uppercase rounded-[2px] transition inline-flex items-center justify-center">Tanya Unit (WA)</a>
-            </div>
-          </article>
-        `;
-      }).join("");
+      const pinModal = document.getElementById("adminPinModal");
+      const pinInput = document.getElementById("adminPinInput");
+      const pinError = document.getElementById("adminPinError");
+      pinError.classList.add("hidden");
+      pinInput.value = "";
+      pinModal.classList.remove("hidden");
+      pinModal.classList.add("flex");
+      setTimeout(() => pinInput.focus(), 80);
     }
 
-    function applyFilters() {
-      const area = document.getElementById("filterArea").value;
-      const type = document.getElementById("filterType").value;
-      const price = document.getElementById("filterPrice").value;
-      const inst = document.getElementById("filterInstallment").value;
+    function closePinModal() {
+      const pinModal = document.getElementById("adminPinModal");
+      pinModal.classList.add("hidden");
+      pinModal.classList.remove("flex");
+    }
 
-      const filtered = PROPERTIES_DATA.filter((item) => {
-        if (area !== "ALL" && !`${item.area} ${item.location}`.toLowerCase().includes(area.toLowerCase())) return false;
-        if (type !== "ALL" && item.type !== type) return false;
-        if (price === "UNDER_600" && item.price >= 600000000) return false;
-        if (price === "600_1200" && (item.price < 600000000 || item.price > 1200000000)) return false;
-        if (price === "1200_2500" && (item.price <= 1200000000 || item.price > 2500000000)) return false;
-        if (price === "OVER_2500" && item.price <= 2500000000) return false;
-        if (inst !== "ALL") {
-          const { monthlyPayment } = calculateMonthlyKPR(item.price, AGENT_CONFIG.defaultDpPercent, AGENT_CONFIG.defaultRateAnnual, AGENT_CONFIG.defaultTenorYears);
-          if (inst === "UNDER_5" && monthlyPayment >= 5000000) return false;
-          if (inst === "UNDER_10" && monthlyPayment >= 10000000) return false;
+    function lockAdminSession() {
+      sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
+      switchViewMode("public");
+      showToast("Sesi Admin telah dikunci.");
+    }
+
+    document.getElementById("adminPinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const now = Date.now();
+      const pinError = document.getElementById("adminPinError");
+
+      if (now < pinLockUntil) {
+        const sisaDetik = Math.ceil((pinLockUntil - now) / 1000);
+        pinError.textContent = `Terlalu banyak percobaan. Coba lagi dalam ${sisaDetik} detik.`;
+        pinError.classList.remove("hidden");
+        return;
+      }
+
+      const entered = document.getElementById("adminPinInput").value.trim();
+      if (entered === AGENT_CONFIG.adminPin) {
+        failedPinAttempts = 0;
+        sessionStorage.setItem(STORAGE_KEY_ADMIN_SESSION, "true");
+        closePinModal();
+        switchViewMode("admin");
+        showToast("Akses Admin berhasil dibuka.");
+      } else {
+        failedPinAttempts += 1;
+        if (failedPinAttempts >= 3) {
+          pinLockUntil = Date.now() + 60000;
+          failedPinAttempts = 0;
+          pinError.textContent = "Akses dikunci sementara selama 60 detik demi keamanan.";
+        } else {
+          pinError.textContent = `PIN tidak sesuai (Percobaan ${failedPinAttempts}/3).`;
         }
-        return true;
-      });
-      renderProperties(filtered);
+        pinError.classList.remove("hidden");
+      }
+    });
+
+    // Jalur akses tersembunyi (tanpa tombol terlihat di publik):
+    // 1. Parameter URL rahasia: ?akses=mjr-studio (bisa disimpan di bookmark browser pribadi Anda)
+    // 2. Ketuk cepat 5x pada teks "© 2026 Curated Real Estate · Malang Raya" di footer
+    // 3. Tekan Ctrl + Shift + A di keyboard PC
+    function checkSecretAdminTriggers() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("akses") === AGENT_CONFIG.secretAdminParam) {
+        requestAdminAccess();
+      }
     }
+    checkSecretAdminTriggers();
 
-    function resetAllFilters() {
-      ["filterArea", "filterType", "filterPrice", "filterInstallment"].forEach((id) => (document.getElementById(id).value = "ALL"));
-      applyFilters();
-    }
-
-    ["filterArea", "filterType", "filterPrice", "filterInstallment"].forEach((id) => document.getElementById(id).addEventListener("change", applyFilters));
-    document.getElementById("resetFilterBtn").addEventListener("click", resetAllFilters);
-
-    // Modal Detail & KPR
-    function openPropertyModal(propertyId) {
-      const prop = PROPERTIES_DATA.find((p) => p.id === propertyId);
-      if (!prop) return;
-      activeModalProperty = prop;
-      document.getElementById("modalBadge").textContent = prop.badge;
-      document.getElementById("modalTypeBadge").textContent = prop.type;
-      document.getElementById("modalLocation").textContent = prop.location;
-      document.getElementById("modalTitle").textContent = prop.title;
-      document.getElementById("modalPrice").textContent = formatRupiahShort(prop.price);
-      document.getElementById("modalDescription").textContent = prop.description;
-      document.getElementById("modalImage").src = prop.image;
-      const specItems = [
-        { label: "Luas Tanah", value: `${prop.lt} m²` },
-        ...(prop.lb > 0 ? [{ label: "Luas Bangunan", value: `${prop.lb} m²` }] : []),
-        ...(prop.kt > 0 ? [{ label: "Kamar Tidur", value: `${prop.kt} KT` }] : []),
-        ...(prop.km > 0 ? [{ label: "Kamar Mandi", value: `${prop.km} KM` }] : []),
-        { label: "Sertifikat", value: prop.legal }
-      ];
-      document.getElementById("modalSpecsGrid").innerHTML = specItems.map((s) => `<div><span class="block text-[10px] font-semibold uppercase text-neutral-400">${s.label}</span><span class="block font-serif text-base font-semibold text-obsidian mt-1">${s.value}</span></div>`).join("");
-      document.getElementById("kprLandNote").classList.toggle("hidden", prop.type !== "Tanah");
-      document.getElementById("kprDpSlider").value = String(AGENT_CONFIG.defaultDpPercent);
-      document.getElementById("kprTenorSelect").value = prop.type === "Tanah" ? "5" : String(AGENT_CONFIG.defaultTenorYears);
-      document.getElementById("kprRateInput").value = AGENT_CONFIG.defaultRateAnnual.toFixed(1);
-      updateModalKprCalculation();
-      const m = document.getElementById("detailModal");
-      m.classList.remove("hidden"); m.classList.add("flex");
-      document.body.classList.add("overflow-hidden");
-    }
-
-    function closePropertyModal() {
-      const m = document.getElementById("detailModal");
-      m.classList.add("hidden"); m.classList.remove("flex");
-      document.body.classList.remove("overflow-hidden");
-      activeModalProperty = null;
-    }
-
-    function updateModalKprCalculation() {
-      if (!activeModalProperty) return;
-      const dp = parseFloat(document.getElementById("kprDpSlider").value) || 20;
-      const tenor = parseInt(document.getElementById("kprTenorSelect").value, 10) || 15;
-      const rate = Math.max(0, parseFloat(document.getElementById("kprRateInput").value) || 0);
-      const { dpAmount, principal, monthlyPayment } = calculateMonthlyKPR(activeModalProperty.price, dp, rate, tenor);
-      document.getElementById("kprDpPercentLabel").textContent = dp;
-      document.getElementById("kprDpAmountLabel").textContent = formatRupiahShort(dpAmount);
-      document.getElementById("kprPrincipalLabel").textContent = formatRupiahFull(principal);
-      document.getElementById("kprMonthlyLabel").textContent = formatInstallmentShort(monthlyPayment);
-      document.getElementById("modalWaBtn").href = buildWhatsAppLink(`Halo Malang Jual Rumah, saya ingin survei *${activeModalProperty.title}* (${formatRupiahShort(activeModalProperty.price)}), estimasi KPR DP ${dp}% tenor ${tenor} thn ≈ ${formatInstallmentShort(monthlyPayment)}/bln.`);
-    }
-
-    ["kprDpSlider", "kprTenorSelect", "kprRateInput"].forEach((id) => document.getElementById(id).addEventListener("input", updateModalKprCalculation));
-    document.getElementById("closeModalBtn").addEventListener("click", closePropertyModal);
-
-    // Secret Admin Triggers
-    if (new URLSearchParams(window.location.search).get("akses") === AGENT_CONFIG.secretAdminParam || window.location.hash === "#admin") {
-      requestAdminAccess();
-    }
-    let tapCount = 0, tapTimer = null;
+    let footerTapCount = 0;
+    let footerTapTimer = null;
     document.getElementById("secretAdminTrigger")?.addEventListener("click", () => {
-      tapCount += 1;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => (tapCount = 0), 1500);
-      if (tapCount >= 5) { tapCount = 0; requestAdminAccess(); }
+      footerTapCount += 1;
+      clearTimeout(footerTapTimer);
+      footerTapTimer = setTimeout(() => {
+        footerTapCount = 0;
+      }, 1500);
+
+      if (footerTapCount >= 5) {
+        footerTapCount = 0;
+        requestAdminAccess();
+      }
     });
+
     document.addEventListener("keydown", (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") { e.preventDefault(); requestAdminAccess(); }
+      if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
+        e.preventDefault();
+        requestAdminAccess();
+      }
     });
 
-    // Admin CRUD
-    const priceInput = document.getElementById("adminPriceFormatted");
-    priceInput.addEventListener("input", () => {
-      const raw = Number(priceInput.value.replace(/[^0-9]/g, "")) || 0;
-      priceInput.value = raw ? raw.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") : "";
-      document.getElementById("adminPricePreviewText").textContent = raw ? formatRupiahShort(raw) : "Rp 0";
+    // Cek URL hash #admin saat halaman dimuat atau berubah
+    function checkAdminUrlHash() {
+      if (window.location.hash === "#admin") {
+        requestAdminAccess();
+      }
+    }
+    window.addEventListener("hashchange", checkAdminUrlHash);
+    checkAdminUrlHash();
+
+    // Pemisah ribuan otomatis untuk input harga di Panel Admin
+    const adminPriceFormatted = document.getElementById("adminPriceFormatted");
+    const adminPricePreviewText = document.getElementById("adminPricePreviewText");
+
+    function formatDigitsWithDots(value) {
+      const digits = String(value ?? "").replace(/\D/g, "");
+      return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function parseFormattedNumber(value) {
+      const digits = String(value ?? "").replace(/\D/g, "");
+      return Number(digits) || 0;
+    }
+
+    adminPriceFormatted?.addEventListener("input", (e) => {
+      const numeric = parseFormattedNumber(e.target.value);
+      e.target.value = numeric > 0 ? formatDigitsWithDots(numeric) : "";
+      if (adminPricePreviewText) {
+        adminPricePreviewText.textContent = formatRupiahShort(numeric);
+      }
     });
 
+    // Live pratinjau multi-foto di form admin
+    const adminImageInput = document.getElementById("adminImage");
+    const adminImagePreviewWrap = document.getElementById("adminImagePreviewWrap");
+
+    function parseImageUrlsInput(rawText) {
+      return String(rawText || "")
+        .split(/[\n,]+/)
+        .map((u) => u.trim())
+        .filter((u) => u.length > 0);
+    }
+
+    function renderAdminImagePreviews() {
+      const urls = parseImageUrlsInput(adminImageInput.value);
+      if (urls.length > 0) {
+        adminImagePreviewWrap.classList.remove("hidden");
+        adminImagePreviewWrap.innerHTML = urls
+          .map((url, idx) => `
+            <div class="relative aspect-[16/10] bg-neutral-100 border border-hairline rounded-[2px] overflow-hidden">
+              <img
+                src="${url}"
+                alt="Pratinjau ${idx + 1}"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/400x250/111111/FAF9F6?text=INVALID+URL'"
+              />
+              <span class="absolute top-1 left-1 bg-obsidian/80 text-paper text-[9px] font-semibold px-1.5 py-0.5 rounded-[2px]">
+                ${idx === 0 ? "Utama" : `#${idx + 1}`}
+              </span>
+            </div>
+          `)
+          .join("");
+      } else {
+        adminImagePreviewWrap.classList.add("hidden");
+        adminImagePreviewWrap.innerHTML = "";
+      }
+    }
+
+    adminImageInput.addEventListener("input", renderAdminImagePreviews);
+
+    // Simpan / Update Unit dari Form Admin
     document.getElementById("adminPropertyForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!currentAdminUser || !isAuthorizedAdmin(currentAdminUser)) return requestAdminAccess();
+
       const existingId = document.getElementById("adminPropId").value.trim();
-      const payload = {
-        id: existingId || `MJR-${Date.now().toString().slice(-6)}`,
-        title: document.getElementById("adminTitle").value.trim(),
-        area: document.getElementById("adminArea").value.trim(),
-        location: document.getElementById("adminLocation").value.trim(),
-        type: document.getElementById("adminType").value,
-        badge: document.getElementById("adminBadge").value,
-        legal: document.getElementById("adminLegal").value,
-        price: Number(priceInput.value.replace(/[^0-9]/g, "")) || 0,
-        lt: Number(document.getElementById("adminLt").value) || 0,
-        lb: Number(document.getElementById("adminLb").value) || 0,
-        kt: Number(document.getElementById("adminKt").value) || 0,
-        km: Number(document.getElementById("adminKm").value) || 0,
-        image: document.getElementById("adminImage").value.trim() || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
-        description: document.getElementById("adminDescription").value.trim() || "Properti terkurasi di Malang Raya.",
+      const title = document.getElementById("adminTitle").value.trim();
+      const area = document.getElementById("adminArea").value.trim();
+      const location = document.getElementById("adminLocation").value.trim();
+      const type = document.getElementById("adminType").value;
+      const badge = document.getElementById("adminBadge").value;
+      const legal = document.getElementById("adminLegal").value;
+      const price = parseFormattedNumber(adminPriceFormatted.value);
+      const lt = Number(document.getElementById("adminLt").value) || 0;
+      const lb = Number(document.getElementById("adminLb").value) || 0;
+      const kt = Number(document.getElementById("adminKt").value) || 0;
+      const km = Number(document.getElementById("adminKm").value) || 0;
+      const parsedImages = parseImageUrlsInput(adminImageInput.value);
+      const fallbackImage = "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85";
+      const images = parsedImages.length > 0 ? parsedImages : [fallbackImage];
+      const image = images[0];
+      const description =
+        document.getElementById("adminDescription").value.trim() ||
+        "Properti terkurasi dengan legalitas terverifikasi di lokasi strategis Malang Raya.";
+
+      if (!title || !area || price <= 0) {
+        showToast("Mohon lengkapi Judul, Area, dan Harga unit.");
+        return;
+      }
+
+      const unitId = existingId || `MJR-${Date.now().toString().slice(-6)}`;
+      const propertyPayload = {
+        id: unitId,
+        title,
+        area,
+        location: location || `${area} · Malang Raya`,
+        price,
+        lt,
+        lb,
+        kt,
+        km,
+        legal,
+        badge,
+        type,
+        image,
+        images,
+        description,
         updatedAt: Date.now()
       };
-      await savePropertyToCloud(payload);
+
+      const idx = PROPERTIES_DATA.findIndex((p) => p.id === unitId);
+      if (idx >= 0) {
+        PROPERTIES_DATA[idx] = propertyPayload;
+        showToast("Perubahan unit berhasil diperbarui.");
+      } else {
+        PROPERTIES_DATA.unshift(propertyPayload);
+        showToast("Unit baru berhasil ditambahkan ke katalog.");
+      }
+
+      persistLocalProperties(PROPERTIES_DATA);
+      await savePropertyToCloud(propertyPayload);
       resetAdminForm();
-      showToast("Data tersimpan ke Firestore.");
+      refreshAllViews();
     });
 
-    function editAdminProperty(id) {
-      const prop = PROPERTIES_DATA.find((p) => p.id === id);
+    function editAdminProperty(propertyId) {
+      const prop = PROPERTIES_DATA.find((p) => p.id === propertyId);
       if (!prop) return;
+
       document.getElementById("adminPropId").value = prop.id;
       document.getElementById("adminTitle").value = prop.title;
       document.getElementById("adminArea").value = prop.area;
@@ -1115,59 +2454,155 @@
       document.getElementById("adminType").value = prop.type;
       document.getElementById("adminBadge").value = prop.badge;
       document.getElementById("adminLegal").value = prop.legal;
-      priceInput.value = prop.price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-      document.getElementById("adminPricePreviewText").textContent = formatRupiahShort(prop.price);
+      adminPriceFormatted.value = formatDigitsWithDots(prop.price);
+      adminPricePreviewText.textContent = formatRupiahShort(prop.price);
       document.getElementById("adminLt").value = prop.lt;
       document.getElementById("adminLb").value = prop.lb;
       document.getElementById("adminKt").value = prop.kt;
       document.getElementById("adminKm").value = prop.km;
-      document.getElementById("adminImage").value = prop.image;
+      adminImageInput.value = getPropertyImages(prop).join("\n");
+      renderAdminImagePreviews();
       document.getElementById("adminDescription").value = prop.description;
+
       document.getElementById("adminFormHeading").textContent = `Edit Unit (${prop.id})`;
+      document.getElementById("adminSubmitBtn").textContent = "Simpan Perubahan";
       document.getElementById("adminCancelEditBtn").classList.remove("hidden");
+
+      document.getElementById("adminPropertyForm").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function resetAdminForm() {
       document.getElementById("adminPropertyForm").reset();
       document.getElementById("adminPropId").value = "";
-      document.getElementById("adminPricePreviewText").textContent = "Rp 0";
+      adminPricePreviewText.textContent = "Rp 0";
+      adminImagePreviewWrap.classList.add("hidden");
       document.getElementById("adminFormHeading").textContent = "Tambah Unit Baru";
+      document.getElementById("adminSubmitBtn").textContent = "Simpan ke Katalog";
       document.getElementById("adminCancelEditBtn").classList.add("hidden");
     }
 
-    function requestDeleteProperty(id) { pendingDeleteId = id; renderAdminPropertyList(); }
-    function cancelDeleteProperty() { pendingDeleteId = null; renderAdminPropertyList(); }
-    async function confirmDeleteProperty(id) {
-      await deletePropertyFromCloud(id);
+    function requestDeleteProperty(propertyId) {
+      pendingDeleteId = propertyId;
+      renderAdminPropertyList();
+    }
+
+    function cancelDeleteProperty() {
       pendingDeleteId = null;
-      showToast("Unit dihapus dari Firestore.");
+      renderAdminPropertyList();
+    }
+
+    async function confirmDeleteProperty(propertyId) {
+      PROPERTIES_DATA = PROPERTIES_DATA.filter((p) => p.id !== propertyId);
+      pendingDeleteId = null;
+      persistLocalProperties(PROPERTIES_DATA);
+      await deletePropertyFromCloud(propertyId);
+      refreshAllViews();
+      showToast("Unit telah dihapus dari katalog.");
     }
 
     function renderAdminPropertyList() {
       const container = document.getElementById("adminPropertyList");
-      if (!container) return;
-      const kw = (document.getElementById("adminSearchInput")?.value || "").toLowerCase().trim();
-      const filtered = PROPERTIES_DATA.filter((p) => `${p.title} ${p.area} ${p.location}`.toLowerCase().includes(kw));
-      document.getElementById("adminTotalCount").textContent = PROPERTIES_DATA.length;
-      container.innerHTML = filtered.map((item) => `
-        <div class="border border-hairline bg-paper/60 rounded-[2px] p-4 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
-          <div>
-            <span class="text-[10px] font-semibold uppercase text-champagne">${item.area} · ${item.type}</span>
-            <h3 class="font-serif text-sm font-semibold text-obsidian">${item.title}</h3>
-            <p class="text-xs text-neutral-600">${formatRupiahShort(item.price)}</p>
+      const countEl = document.getElementById("adminTotalCount");
+      const searchInput = document.getElementById("adminSearchInput");
+      if (!container || !countEl) return;
+
+      const keyword = (searchInput?.value || "").toLowerCase().trim();
+      const filtered = PROPERTIES_DATA.filter(
+        (p) =>
+          p.title.toLowerCase().includes(keyword) ||
+          p.area.toLowerCase().includes(keyword) ||
+          p.location.toLowerCase().includes(keyword)
+      );
+
+      countEl.textContent = PROPERTIES_DATA.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center border border-hairline bg-paper rounded-[2px] text-xs text-neutral-500">
+            Tidak ada unit yang sesuai dengan pencarian Anda.
           </div>
-          <div class="flex gap-2">
-            ${pendingDeleteId === item.id
-              ? `<button type="button" onclick="confirmDeleteProperty('${item.id}')" class="px-3 py-1.5 bg-red-600 text-white text-[10px] font-semibold uppercase rounded-[2px]">Ya, Hapus</button><button type="button" onclick="cancelDeleteProperty()" class="px-3 py-1.5 border bg-white text-[10px] font-semibold uppercase rounded-[2px]">Batal</button>`
-              : `<button type="button" onclick="editAdminProperty('${item.id}')" class="px-3 py-1.5 border border-obsidian bg-white text-[10px] font-semibold uppercase rounded-[2px]">Edit</button><button type="button" onclick="requestDeleteProperty('${item.id}')" class="px-3 py-1.5 border border-red-200 text-red-700 bg-white text-[10px] font-semibold uppercase rounded-[2px]">Hapus</button>`
-            }
-          </div>
-        </div>
-      `).join("");
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((item) => {
+          const isConfirmingDelete = pendingDeleteId === item.id;
+          return `
+            <div class="border border-hairline bg-paper/60 rounded-[2px] p-4 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
+              <div class="flex items-start gap-3.5 min-w-0">
+                <img
+                  src="${item.image}"
+                  alt="${item.title}"
+                  class="w-20 h-16 object-cover border border-hairline rounded-[2px] shrink-0 bg-neutral-100"
+                  onerror="this.src='https://placehold.co/200x160/111111/FAF9F6?text=MJR'"
+                />
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[9px] font-semibold tracking-[0.14em] uppercase bg-obsidian text-paper px-2 py-0.5 rounded-[2px]">
+                      ${item.badge}
+                    </span>
+                    <span class="text-[11px] font-semibold text-champagne">${item.area}</span>
+                    <span class="text-[11px] text-neutral-400">· ${item.type} · ${item.legal}</span>
+                  </div>
+                  <h3 class="font-serif text-sm sm:text-base font-semibold text-obsidian mt-1 truncate">
+                    ${item.title}
+                  </h3>
+                  <div class="text-xs font-semibold text-obsidian mt-0.5">
+                    ${formatRupiahShort(item.price)}
+                    <span class="font-normal text-neutral-500 ml-2">
+                      LT ${item.lt}m² ${item.lb > 0 ? `· LB ${item.lb}m²` : ""}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                ${
+                  isConfirmingDelete
+                    ? `
+                      <button
+                        type="button"
+                        onclick="confirmDeleteProperty('${item.id}')"
+                        class="px-3 py-1.5 bg-red-600 text-white text-[10px] font-semibold tracking-[0.12em] uppercase rounded-[2px]"
+                      >
+                        Ya, Hapus
+                      </button>
+                      <button
+                        type="button"
+                        onclick="cancelDeleteProperty()"
+                        class="px-3 py-1.5 border border-hairline bg-white text-obsidian text-[10px] font-semibold tracking-[0.12em] uppercase rounded-[2px]"
+                      >
+                        Batal
+                      </button>
+                    `
+                    : `
+                      <button
+                        type="button"
+                        onclick="editAdminProperty('${item.id}')"
+                        class="px-3 py-1.5 border border-obsidian bg-white hover:bg-obsidian text-obsidian hover:text-white text-[10px] font-semibold tracking-[0.12em] uppercase rounded-[2px] transition"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onclick="requestDeleteProperty('${item.id}')"
+                        class="px-3 py-1.5 border border-red-200 bg-white hover:bg-red-600 text-red-700 hover:text-white text-[10px] font-semibold tracking-[0.12em] uppercase rounded-[2px] transition"
+                      >
+                        Hapus
+                      </button>
+                    `
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join("");
     }
 
     document.getElementById("adminSearchInput")?.addEventListener("input", renderAdminPropertyList);
 
+    // Pengaturan Default KPR Global dari Admin
     function populateGlobalKprInputs() {
       document.getElementById("adminDefaultDp").value = AGENT_CONFIG.defaultDpPercent;
       document.getElementById("adminDefaultRate").value = AGENT_CONFIG.defaultRateAnnual;
@@ -1175,28 +2610,77 @@
     }
 
     function saveGlobalKprSettings() {
-      AGENT_CONFIG.defaultDpPercent = Number(document.getElementById("adminDefaultDp").value) || 20;
-      AGENT_CONFIG.defaultRateAnnual = Number(document.getElementById("adminDefaultRate").value) || 5.5;
-      AGENT_CONFIG.defaultTenorYears = Number(document.getElementById("adminDefaultTenor").value) || 15;
-      localStorage.setItem(STORAGE_KEY_KPR, JSON.stringify({ dp: AGENT_CONFIG.defaultDpPercent, rate: AGENT_CONFIG.defaultRateAnnual, tenor: AGENT_CONFIG.defaultTenorYears }));
+      const dp = Number(document.getElementById("adminDefaultDp").value) || 20;
+      const rate = Number(document.getElementById("adminDefaultRate").value) || 5.5;
+      const tenor = Number(document.getElementById("adminDefaultTenor").value) || 15;
+
+      AGENT_CONFIG.defaultDpPercent = dp;
+      AGENT_CONFIG.defaultRateAnnual = rate;
+      AGENT_CONFIG.defaultTenorYears = tenor;
+
+      try {
+        localStorage.setItem(STORAGE_KEY_KPR, JSON.stringify({ dp, rate, tenor }));
+      } catch (e) {
+        console.warn("Gagal menyimpan pengaturan KPR:", e);
+      }
+
       applyFilters();
-      showToast("Parameter KPR diperbarui.");
+      showToast(`Default KPR diperbarui (DP ${dp}%, Bunga ${rate}%, Tenor ${tenor} thn).`);
     }
 
+    // Export & Import CSV Backup (Kompatibel Google Sheets)
     function exportPropertiesToCsv() {
       const headers = ["id", "title", "area", "location", "price", "lt", "lb", "kt", "km", "legal", "badge", "type", "image", "description"];
-      const csv = [headers.join(","), ...PROPERTIES_DATA.map((r) => headers.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-      a.download = "malang-jual-rumah-katalog.csv";
-      a.click();
+      const escapeCsv = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+
+      const rows = PROPERTIES_DATA.map((item) => headers.map((h) => escapeCsv(item[h])).join(","));
+      const csvContent = [headers.join(","), ...rows].join("\n");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `malang-jual-rumah-katalog-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("File CSV katalog berhasil diunduh.");
     }
 
+    document.getElementById("importCsvInput")?.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (evt) => {
+        const text = String(evt.target?.result || "");
+        const imported = parseCsvToProperties(text);
+        if (imported.length > 0) {
+          PROPERTIES_DATA = imported;
+          persistLocalProperties(PROPERTIES_DATA);
+          for (const item of imported) {
+            await savePropertyToCloud(item, true);
+          }
+          refreshAllViews();
+          showToast(`${imported.length} unit berhasil diimpor dari CSV.`);
+        } else {
+          showToast("Format CSV tidak valid atau kosong.");
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    // Ekspos fungsi ke window agar bisa dipanggil oleh event inline HTML di dalam module script
     window.openPropertyModal = openPropertyModal;
+    window.openImageLightbox = openImageLightbox;
+    window.closeImageLightbox = closeImageLightbox;
+    window.navigateGallery = navigateGallery;
+    window.selectGalleryImage = selectGalleryImage;
     window.resetAllFilters = resetAllFilters;
     window.switchViewMode = switchViewMode;
     window.requestAdminAccess = requestAdminAccess;
-    window.closeAuthModal = closeAuthModal;
+    window.closePinModal = closePinModal;
     window.lockAdminSession = lockAdminSession;
     window.editAdminProperty = editAdminProperty;
     window.resetAdminForm = resetAdminForm;
@@ -1204,9 +2688,9 @@
     window.cancelDeleteProperty = cancelDeleteProperty;
     window.confirmDeleteProperty = confirmDeleteProperty;
     window.saveGlobalKprSettings = saveGlobalKprSettings;
+    window.saveHeroSettings = saveHeroSettings;
+    window.resetHeroSettings = resetHeroSettings;
     window.exportPropertiesToCsv = exportPropertiesToCsv;
-
-    initFirebase();
   </script>
 </body>
 </html>
