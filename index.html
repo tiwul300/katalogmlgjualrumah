@@ -2371,7 +2371,7 @@
 
     function parseImageUrlsInput(rawText) {
       return String(rawText || "")
-        .split(/[\n,]+/)
+        .split(/\r?\n/)
         .map((u) => u.trim())
         .filter((u) => u.length > 0);
     }
