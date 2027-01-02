@@ -78,7 +78,7 @@
 <body class="bg-paper text-obsidian font-sans antialiased selection:bg-obsidian selection:text-paper">
 
   <!-- =====================================================================
-       1. MINIMALIST EDITORIAL HEADER
+1. MINIMALIST EDITORIAL HEADER
        ===================================================================== -->
   <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-hairline">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 sm:h-24 flex items-center justify-between gap-4">
@@ -131,7 +131,7 @@
   <div id="publicCatalogView">
 
   <!-- =====================================================================
-       2. ARCHITECTURAL EDITORIAL HERO & INTEGRATED SEARCH BAR
+2. ARCHITECTURAL EDITORIAL HERO & INTEGRATED SEARCH BAR
        ===================================================================== -->
   <section class="border-b border-hairline bg-white">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
@@ -196,7 +196,7 @@
   </section>
 
   <!-- =====================================================================
-       3. CLEAN REAL-TIME FILTER BAR
+3. CLEAN REAL-TIME FILTER BAR
        ===================================================================== -->
   <section id="koleksi" class="bg-paper border-b border-hairline">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-10">
@@ -294,7 +294,7 @@
   </section>
 
   <!-- =====================================================================
-       4. EDITORIAL PROPERTY COLLECTION GRID (2 COLUMNS ON DESKTOP)
+4. EDITORIAL PROPERTY COLLECTION GRID (2 COLUMNS ON DESKTOP)
        ===================================================================== -->
   <main class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
     <!-- Section Title -->
@@ -341,7 +341,7 @@
   </main>
 
   <!-- =====================================================================
-       5. EDITORIAL SECTION: STANDAR KURASI KAMI (3 COLUMNS)
+5. EDITORIAL SECTION: STANDAR KURASI KAMI (3 COLUMNS)
        ===================================================================== -->
   <section id="kurasi" class="bg-white border-y border-hairline py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -387,7 +387,7 @@
   </section>
 
   <!-- =====================================================================
-       6. PRIVATE CONCIERGE / TITIP CARI (3.000+ DATABASE)
+6. PRIVATE CONCIERGE / TITIP CARI (3.000+ DATABASE)
        ===================================================================== -->
   <section id="konsultasi" class="bg-paper py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -426,7 +426,7 @@
   </div><!-- End #publicCatalogView -->
 
   <!-- =====================================================================
-       ADMIN PANEL VIEW (HIDDEN BY DEFAULT, UNLOCKED VIA PIN)
+       ADMIN PANEL VIEW (HIDDEN BY DEFAULT, UNLOCKED VIA GOOGLE AUTH)
        ===================================================================== -->
   <section id="adminDashboardView" class="hidden bg-paper min-h-[80vh] py-10 sm:py-14">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
@@ -851,7 +851,7 @@
   </footer>
 
   <!-- =====================================================================
-       ADMIN PIN UNLOCK MODAL (NO BROWSER PROMPT/ALERT)
+       ADMIN GOOGLE AUTH UNLOCK MODAL
        ===================================================================== -->
   <div
     id="adminPinModal"
@@ -864,7 +864,7 @@
       <div class="flex items-start justify-between gap-3">
         <div>
           <span class="block text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne">Restricted Access</span>
-          <h3 id="pinModalTitle" class="font-serif text-xl font-semibold text-obsidian mt-1">Verifikasi PIN Admin</h3>
+          <h3 id="pinModalTitle" class="font-serif text-xl font-semibold text-obsidian mt-1">Login Admin</h3>
         </div>
         <button
           type="button"
@@ -876,32 +876,19 @@
         </button>
       </div>
 
-      <form id="adminPinForm" class="space-y-4">
-        <div>
-          <label for="adminPinInput" class="block text-[11px] font-semibold tracking-[0.12em] uppercase text-neutral-500 mb-1.5">
-            Masukkan PIN Agen
-          </label>
-          <input
-            type="password"
-            id="adminPinInput"
-            inputmode="numeric"
-            maxlength="10"
-            required
-            placeholder="••••••"
-            class="w-full px-4 py-3 text-center text-lg tracking-[0.35em] font-semibold bg-paper border border-hairline rounded-[2px] text-obsidian focus:outline-none focus:border-obsidian"
-          />
-          <p id="adminPinError" class="hidden mt-2 text-xs text-red-600 font-medium">
-            PIN tidak sesuai. Silakan periksa kembali.
-          </p>
-        </div>
-
+      <div class="space-y-4">
+        <p class="text-xs text-neutral-600 leading-relaxed">
+          Masuk menggunakan akun Google admin resmi (<strong>mlgjualrumah1@gmail.com</strong>) untuk mengelola katalog.
+        </p>
+        <p id="adminPinError" class="hidden text-xs text-red-600 font-medium"></p>
         <button
-          type="submit"
-          class="w-full py-3 bg-obsidian hover:bg-champagne text-white text-xs font-semibold tracking-[0.16em] uppercase rounded-[2px] transition"
+          type="button"
+          id="googleAdminLoginBtn"
+          class="w-full py-3.5 px-4 bg-obsidian hover:bg-champagne text-white text-xs font-semibold tracking-[0.14em] uppercase rounded-[2px] transition flex items-center justify-center gap-2.5"
         >
-          Buka Panel Admin
+          <span>Masuk dengan Google</span>
         </button>
-      </form>
+      </div>
     </div>
   </div>
 
@@ -915,7 +902,7 @@
   </div>
 
   <!-- =====================================================================
-       7. EDITORIAL MODAL DETAIL & INTERACTIVE KPR SIMULATOR
+7. EDITORIAL MODAL DETAIL & INTERACTIVE KPR SIMULATOR
        ===================================================================== -->
   <div
     id="detailModal"
@@ -1179,10 +1166,10 @@
   </div>
 
   <!-- =====================================================================
-       8. STRUCTURED JAVASCRIPT, FIREBASE CLOUD SYNC & LOCAL FALLBACK
+8. STRUCTURED JAVASCRIPT, FIREBASE CLOUD SYNC & LOCAL FALLBACK
        ===================================================================== -->
   <script type="module">
-   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
       getAuth,
       GoogleAuthProvider,
@@ -1193,7 +1180,7 @@
     import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     /**
-     * KONFIGURASI UTAMA AGEN, PIN ADMIN, & CLOUD SYNC
+- KONFIGURASI UTAMA AGEN, ADMIN GOOGLE AUTH, & CLOUD SYNC
      */
     const AGENT_CONFIG = {
       brandName: "MALANG JUAL RUMAH",
@@ -1215,8 +1202,7 @@
         messagingSenderId: "174079445001",
         appId: "1:174079445001:web:9dee4778d35d18699690d8"
       }
-};
-    
+    };
 
     const STORAGE_KEY_PROPERTIES = "mjr_curated_properties_v1";
     const STORAGE_KEY_KPR = "mjr_kpr_defaults_v1";
@@ -1345,15 +1331,13 @@
     let isCloudSyncActive = false;
     let pendingDeleteId = null;
     let toastTimeout = null;
-    let failedPinAttempts = 0;
-    let pinLockUntil = 0;
 
     const appId = typeof __app_id !== "undefined" ? __app_id : "malang-jual-rumah";
 
     /**
-     * =====================================================================
-     * INISIALISASI PENYIMPANAN (FIRESTORE CLOUD + LOCALSTORAGE FALLBACK)
-     * =====================================================================
+- =====================================================================
+- INISIALISASI PENYIMPANAN (FIRESTORE CLOUD + LOCALSTORAGE FALLBACK)
+- =====================================================================
      */
     function loadSavedKprDefaults() {
       try {
@@ -1494,127 +1478,82 @@
     }
 
     async function initCloudOrLocalStorage() {
-  loadSavedKprDefaults();
-  loadSavedHeroData();
-  renderHeroSection();
-  PROPERTIES_DATA = loadLocalProperties();
-  refreshAllViews();
+      loadSavedKprDefaults();
+      loadSavedHeroData();
+      renderHeroSection();
+      PROPERTIES_DATA = loadLocalProperties();
+      refreshAllViews();
 
-  // Cek apakah konfigurasi Firebase tersedia (dari environment atau AGENT_CONFIG)
-  let activeFirebaseConfig = AGENT_CONFIG.firebaseConfig;
-  if (!activeFirebaseConfig && typeof __firebase_config !== "undefined") {
-    try {
-      activeFirebaseConfig = JSON.parse(__firebase_config);
-    } catch (e) {
-      activeFirebaseConfig = null;
-    }
-  }
-
-  if (activeFirebaseConfig && activeFirebaseConfig.apiKey) {
-    try {
-      const fbApp = initializeApp(activeFirebaseConfig);
-      const fbAuth = getAuth(fbApp);
-      firestoreDb = getFirestore(fbApp);
-
-      const expectedAdminEmail = (AGENT_CONFIG.adminEmail || "").toLowerCase();
-
-      // Pantau status login Google Admin
-      onAuthStateChanged(fbAuth, async (user) => {
-        if (user && user.email && expectedAdminEmail && user.email.toLowerCase() === expectedAdminEmail) {
-          firestoreUser = user;
-          updateStorageBadge(true);
-        } else {
-          if (user) await signOut(fbAuth);
-          firestoreUser = null;
+      // Cek apakah konfigurasi Firebase tersedia (dari environment atau AGENT_CONFIG)
+      let activeFirebaseConfig = AGENT_CONFIG.firebaseConfig;
+      if (!activeFirebaseConfig && typeof __firebase_config !== "undefined") {
+        try {
+          activeFirebaseConfig = JSON.parse(__firebase_config);
+        } catch (e) {
+          activeFirebaseConfig = null;
         }
-      });
+      }
 
-      // Tetap muat katalog publik secara real-time (karena allow read: if true)
-      const publicColRef = collection(firestoreDb, "artifacts", appId, "public", "data", "properties");
-      onSnapshot(
-        publicColRef,
-        (snapshot) => {
-          isCloudSyncActive = true;
-          updateStorageBadge(true);
-          if (!snapshot.empty) {
-            const cloudItems = [];
-            let heroUpdated = false;
+      if (activeFirebaseConfig && activeFirebaseConfig.apiKey) {
+        try {
+          const fbApp = initializeApp(activeFirebaseConfig);
+          const fbAuth = getAuth(fbApp);
+          firestoreDb = getFirestore(fbApp);
 
-            snapshot.forEach((docSnap) => {
-              const data = docSnap.data();
-              if (docSnap.id === "site_hero_config" || data.isSiteHeroConfig) {
-                HERO_DATA = { ...DEFAULT_HERO_DATA, ...data };
-                heroUpdated = true;
-              } else {
-                cloudItems.push({ id: docSnap.id, ...data });
-              }
-            });
+          const expectedAdminEmail = (AGENT_CONFIG.adminEmail || "").toLowerCase();
 
-            if (heroUpdated) {
-              renderHeroSection();
+          // Pantau status login Google Admin
+          onAuthStateChanged(fbAuth, async (user) => {
+            if (user && user.email && expectedAdminEmail && user.email.toLowerCase() === expectedAdminEmail) {
+              firestoreUser = user;
+              updateStorageBadge(true);
+            } else {
+              if (user) await signOut(fbAuth);
+              firestoreUser = null;
             }
+          });
 
-            cloudItems.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-            PROPERTIES_DATA = cloudItems;
-            persistLocalProperties(PROPERTIES_DATA);
-            refreshAllViews();
-          }
-        },
-        (err) => {
-          console.warn("Firestore listener error:", err.message);
-          updateStorageBadge(false);
-        }
-      );
-    } catch (err) {
-      console.warn("Inisialisasi Firebase gagal:", err.message);
-      updateStorageBadge(false);
-    }
-  } else {
-    updateStorageBadge(false);
-  }
-}
-          if (firestoreUser) {
-            const publicColRef = collection(firestoreDb, "artifacts", appId, "public", "data", "properties");
-            onSnapshot(
-              publicColRef,
-              (snapshot) => {
-                isCloudSyncActive = true;
-                updateStorageBadge(true);
+          // Tetap muat katalog publik secara real-time (karena allow read: if true)
+          const publicColRef = collection(firestoreDb, "artifacts", appId, "public", "data", "properties");
+          onSnapshot(
+            publicColRef,
+            (snapshot) => {
+              isCloudSyncActive = true;
+              updateStorageBadge(true);
+              if (!snapshot.empty) {
+                const cloudItems = [];
+                let heroUpdated = false;
 
-                if (!snapshot.empty) {
-                  const cloudItems = [];
-                  snapshot.forEach((docSnap) => {
-                    const data = docSnap.data();
-                    if (docSnap.id === "site_hero_config" || data.isSiteHeroConfig) {
-                      HERO_DATA = { ...DEFAULT_HERO_DATA, ...data };
-                      persistLocalHero(HERO_DATA);
-                      renderHeroSection();
-                    } else {
-                      cloudItems.push({ id: docSnap.id, ...data });
-                    }
-                  });
-                  // Urutkan terbaru di atas berdasarkan updatedAt/createdAt jika ada
-                  cloudItems.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-                  if (cloudItems.length > 0) {
-                    PROPERTIES_DATA = cloudItems;
-                    persistLocalProperties(PROPERTIES_DATA);
+                snapshot.forEach((docSnap) => {
+                  const data = docSnap.data();
+                  if (docSnap.id === "site_hero_config" || data.isSiteHeroConfig) {
+                    HERO_DATA = { ...DEFAULT_HERO_DATA, ...data };
+                    persistLocalHero(HERO_DATA);
+                    heroUpdated = true;
+                  } else {
+                    cloudItems.push({ id: docSnap.id, ...data });
                   }
-                  refreshAllViews();
-                } else {
-                  // Jika cloud masih kosong, unggah data awal sekali agar langsung siap
-                  PROPERTIES_DATA.forEach((item) => {
-                    savePropertyToCloud(item, true);
-                  });
+                });
+
+                if (heroUpdated) {
+                  renderHeroSection();
                 }
-              },
-              (err) => {
-                console.warn("Firestore listener error, beralih ke mode lokal:", err.message);
-                updateStorageBadge(false);
+
+                cloudItems.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+                if (cloudItems.length > 0) {
+                  PROPERTIES_DATA = cloudItems;
+                  persistLocalProperties(PROPERTIES_DATA);
+                }
+                refreshAllViews();
               }
-            );
-          }
+            },
+            (err) => {
+              console.warn("Firestore listener error:", err.message);
+              updateStorageBadge(false);
+            }
+          );
         } catch (err) {
-          console.warn("Inisialisasi Firebase dilewati, menggunakan mode lokal:", err.message);
+          console.warn("Inisialisasi Firebase gagal:", err.message);
           updateStorageBadge(false);
         }
       } else {
@@ -1684,9 +1623,9 @@
     }
 
     /**
-     * =====================================================================
-     * FUNGSI SINKRONISASI GOOGLE SHEETS CSV PUBLIK (OPSIONAL)
-     * =====================================================================
+- =====================================================================
+- FUNGSI SINKRONISASI GOOGLE SHEETS CSV PUBLIK (OPSIONAL)
+- =====================================================================
      */
     async function loadPropertiesFromGoogleSheets(csvUrl) {
       if (!csvUrl) return;
@@ -1739,9 +1678,9 @@
     }
 
     /**
-     * =====================================================================
-     * FORMATTER & KALKULATOR ANUITAS KPR
-     * =====================================================================
+- =====================================================================
+- FORMATTER & KALKULATOR ANUITAS KPR
+- =====================================================================
      */
     function formatRupiahShort(amount) {
       if (amount >= 1000000000) {
@@ -1799,9 +1738,9 @@
     }
 
     /**
-     * =====================================================================
-     * RENDERING GRID KOLEKSI EDITORIAL (2 KOLOM BESAR)
-     * =====================================================================
+- =====================================================================
+- RENDERING GRID KOLEKSI EDITORIAL (2 KOLOM BESAR)
+- =====================================================================
      */
     const propertyGrid = document.getElementById("propertyGrid");
     const emptyState = document.getElementById("emptyState");
@@ -1938,9 +1877,9 @@
     }
 
     /**
-     * =====================================================================
-     * REAL-TIME FILTERING
-     * =====================================================================
+- =====================================================================
+- REAL-TIME FILTERING
+- =====================================================================
      */
     const filterArea = document.getElementById("filterArea");
     const filterType = document.getElementById("filterType");
@@ -2009,9 +1948,9 @@
     resetFilterBtn.addEventListener("click", resetAllFilters);
 
     /**
-     * =====================================================================
-     * MODAL DETAIL & INTERACTIVE KPR SIMULATOR
-     * =====================================================================
+- =====================================================================
+- MODAL DETAIL & INTERACTIVE KPR SIMULATOR
+- =====================================================================
      */
     const detailModal = document.getElementById("detailModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
@@ -2246,9 +2185,9 @@
     initCloudOrLocalStorage();
 
     /**
-     * =====================================================================
-     * ADMIN PANEL CONTROLLER (PIN LOCK, CRUD, THOUSAND SEPARATOR, CSV)
-     * =====================================================================
+- =====================================================================
+- ADMIN PANEL CONTROLLER (GOOGLE AUTH LOCK, CRUD, THOUSAND SEPARATOR, CSV)
+- =====================================================================
      */
     function showToast(message) {
       const toast = document.getElementById("toastBanner");
@@ -2299,18 +2238,15 @@
     }
 
     function requestAdminAccess() {
-      if (isAdminUnlocked()) {
+      if (isAdminUnlocked() && firestoreUser) {
         switchViewMode("admin");
         return;
       }
       const pinModal = document.getElementById("adminPinModal");
-      const pinInput = document.getElementById("adminPinInput");
       const pinError = document.getElementById("adminPinError");
-      pinError.classList.add("hidden");
-      pinInput.value = "";
+      if (pinError) pinError.classList.add("hidden");
       pinModal.classList.remove("hidden");
       pinModal.classList.add("flex");
-      setTimeout(() => pinInput.focus(), 80);
     }
 
     function closePinModal() {
@@ -2319,41 +2255,47 @@
       pinModal.classList.remove("flex");
     }
 
-    function lockAdminSession() {
+    async function lockAdminSession() {
+      try {
+        await signOut(getAuth());
+      } catch (e) {}
+      firestoreUser = null;
       sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
       switchViewMode("public");
       showToast("Sesi Admin telah dikunci.");
     }
 
-    document.getElementById("adminPinForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const now = Date.now();
-      const pinError = document.getElementById("adminPinError");
+    document.getElementById("googleAdminLoginBtn")?.addEventListener("click", async () => {
+      const errorEl = document.getElementById("adminPinError");
+      if (errorEl) errorEl.classList.add("hidden");
 
-      if (now < pinLockUntil) {
-        const sisaDetik = Math.ceil((pinLockUntil - now) / 1000);
-        pinError.textContent = `Terlalu banyak percobaan. Coba lagi dalam ${sisaDetik} detik.`;
-        pinError.classList.remove("hidden");
-        return;
-      }
+      try {
+        const fbAuth = getAuth();
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        const result = await signInWithPopup(fbAuth, provider);
+        const user = result.user;
 
-      const entered = document.getElementById("adminPinInput").value.trim();
-      if (entered === AGENT_CONFIG.adminPin) {
-        failedPinAttempts = 0;
-        sessionStorage.setItem(STORAGE_KEY_ADMIN_SESSION, "true");
-        closePinModal();
-        switchViewMode("admin");
-        showToast("Akses Admin berhasil dibuka.");
-      } else {
-        failedPinAttempts += 1;
-        if (failedPinAttempts >= 3) {
-          pinLockUntil = Date.now() + 60000;
-          failedPinAttempts = 0;
-          pinError.textContent = "Akses dikunci sementara selama 60 detik demi keamanan.";
+        const expectedEmail = (AGENT_CONFIG.adminEmail || "").toLowerCase();
+        if (user && user.email && user.email.toLowerCase() === expectedEmail) {
+          firestoreUser = user;
+          sessionStorage.setItem(STORAGE_KEY_ADMIN_SESSION, "true");
+          closePinModal();
+          switchViewMode("admin");
+          showToast("Login Google Admin berhasil.");
         } else {
-          pinError.textContent = `PIN tidak sesuai (Percobaan ${failedPinAttempts}/3).`;
+          await signOut(fbAuth);
+          firestoreUser = null;
+          if (errorEl) {
+            errorEl.textContent = "Akses ditolak. Gunakan email admin: " + AGENT_CONFIG.adminEmail;
+            errorEl.classList.remove("hidden");
+          }
         }
-        pinError.classList.remove("hidden");
+      } catch (err) {
+        if (errorEl) {
+          errorEl.textContent = "Login gagal: " + (err.message || "Coba lagi.");
+          errorEl.classList.remove("hidden");
+        }
       }
     });
 
