@@ -1494,36 +1494,85 @@
     }
 
     async function initCloudOrLocalStorage() {
-      loadSavedKprDefaults();
-      loadSavedHeroData();
-      renderHeroSection();
-      PROPERTIES_DATA = loadLocalProperties();
-      refreshAllViews();
+  loadSavedKprDefaults();
+  loadSavedHeroData();
+  renderHeroSection();
+  PROPERTIES_DATA = loadLocalProperties();
+  refreshAllViews();
 
-      // Cek apakah konfigurasi Firebase tersedia (dari environment atau AGENT_CONFIG)
-      let activeFirebaseConfig = AGENT_CONFIG.firebaseConfig;
-      if (!activeFirebaseConfig && typeof __firebase_config !== "undefined") {
-        try {
-          activeFirebaseConfig = JSON.parse(__firebase_config);
-        } catch (e) {
-          activeFirebaseConfig = null;
+  // Cek apakah konfigurasi Firebase tersedia (dari environment atau AGENT_CONFIG)
+  let activeFirebaseConfig = AGENT_CONFIG.firebaseConfig;
+  if (!activeFirebaseConfig && typeof __firebase_config !== "undefined") {
+    try {
+      activeFirebaseConfig = JSON.parse(__firebase_config);
+    } catch (e) {
+      activeFirebaseConfig = null;
+    }
+  }
+
+  if (activeFirebaseConfig && activeFirebaseConfig.apiKey) {
+    try {
+      const fbApp = initializeApp(activeFirebaseConfig);
+      const fbAuth = getAuth(fbApp);
+      firestoreDb = getFirestore(fbApp);
+
+      const expectedAdminEmail = (AGENT_CONFIG.adminEmail || "").toLowerCase();
+
+      // Pantau status login Google Admin
+      onAuthStateChanged(fbAuth, async (user) => {
+        if (user && user.email && expectedAdminEmail && user.email.toLowerCase() === expectedAdminEmail) {
+          firestoreUser = user;
+          updateStorageBadge(true);
+        } else {
+          if (user) await signOut(fbAuth);
+          firestoreUser = null;
         }
-      }
+      });
 
-      if (activeFirebaseConfig && activeFirebaseConfig.apiKey) {
-        try {
-          const fbApp = initializeApp(activeFirebaseConfig);
-          const fbAuth = getAuth(fbApp);
-          firestoreDb = getFirestore(fbApp);
+      // Tetap muat katalog publik secara real-time (karena allow read: if true)
+      const publicColRef = collection(firestoreDb, "artifacts", appId, "public", "data", "properties");
+      onSnapshot(
+        publicColRef,
+        (snapshot) => {
+          isCloudSyncActive = true;
+          updateStorageBadge(true);
+          if (!snapshot.empty) {
+            const cloudItems = [];
+            let heroUpdated = false;
 
-          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-            const cred = await signInWithCustomToken(fbAuth, __initial_auth_token);
-            firestoreUser = cred.user;
-          } else {
-            const cred = await signInAnonymously(fbAuth);
-            firestoreUser = cred.user;
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (docSnap.id === "site_hero_config" || data.isSiteHeroConfig) {
+                HERO_DATA = { ...DEFAULT_HERO_DATA, ...data };
+                heroUpdated = true;
+              } else {
+                cloudItems.push({ id: docSnap.id, ...data });
+              }
+            });
+
+            if (heroUpdated) {
+              renderHeroSection();
+            }
+
+            cloudItems.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            PROPERTIES_DATA = cloudItems;
+            persistLocalProperties(PROPERTIES_DATA);
+            refreshAllViews();
           }
-
+        },
+        (err) => {
+          console.warn("Firestore listener error:", err.message);
+          updateStorageBadge(false);
+        }
+      );
+    } catch (err) {
+      console.warn("Inisialisasi Firebase gagal:", err.message);
+      updateStorageBadge(false);
+    }
+  } else {
+    updateStorageBadge(false);
+  }
+}
           if (firestoreUser) {
             const publicColRef = collection(firestoreDb, "artifacts", appId, "public", "data", "properties");
             onSnapshot(
